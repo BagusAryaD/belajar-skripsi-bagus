@@ -1,0 +1,27 @@
+# Junction ke folder Referensi lokal (jangan pernah di-push)
+ref/
+ref
+
+# File sistem operasi
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+
+# R
+.Rhistory
+.RData
+.RDataTmp
+.Rproj.user/
+
+# File sementara
+*.tmp
+*.bak
+*.swp
