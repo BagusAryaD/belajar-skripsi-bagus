@@ -144,7 +144,8 @@ naskah skripsi:
   subtopik dipahami.
 - Catat setiap pertanyaan yang masih menggantung atau keputusan sumber hulu di
   `STATE.md` agar tidak hilang saat sesi berganti.
-- **Sinkronisasi Git (otomatis):** setiap selesai membuat atau merevisi file
-  `.md` (baik materi baru, pembahasan latihan, maupun pembaruan `STATE.md`),
-  **langsung lakukan `git commit` dan `git push`** tanpa menunggu proses export
-  `.pdf` — pengguna akan mengurus export `.pdf` secara mandiri.
+- **Export PDF & Sinkronisasi Git (otomatis):** setiap selesai membuat atau
+  merevisi file `.md` di `materi/`, **langsung jalankan skill `md-pdf-scholar`**
+  (`python "C:\Users\Bagus AD\.gemini\config\skills\md-pdf-scholar\scripts\md_to_pdf.py" <input.md> -o <output.pdf>`)
+  untuk memperbarui file `.pdf`-nya, lalu **langsung lakukan `git commit` dan
+  `git push`** mencakup file `.md`, `.pdf`, dan pembaruan `STATE.md`.
