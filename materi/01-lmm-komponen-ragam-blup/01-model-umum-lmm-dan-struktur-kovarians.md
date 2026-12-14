@@ -361,21 +361,33 @@ $$
 
 **Nomor 2:**
 
-Misalkan terdapat $M = 2$ sekolah ($n_1 = n_2 = 2$ siswa). Sekolah 1 berstatus Negeri ($S_1 = 1$) dan Sekolah 2 berstatus Swasta ($S_2 = 0$).
+Misalkan terdapat data mini $N = 8$ siswa dari $M = 4$ sekolah dengan dua variabel level sekolah, yaitu status sekolah $S$ ($1 =$ Negeri, $0 =$ Swasta) dan kualitas guru $G$:
 
-1. **Pada model *fixed effects* (variabel *dummy* sekolah):** matriks $\mathbf{X}$ memuat kolom *dummy* $\mathbf{D}_1$ (bernilai $1$ untuk siswa Sekolah 1) dan $\mathbf{D}_2$ (bernilai $1$ untuk siswa Sekolah 2). Jika kolom status sekolah $\mathbf{S}$ ikut dimasukkan ke dalam $\mathbf{X}$:
+| Siswa | Sekolah | $D_A$ | $D_B$ | $D_C$ | $D_D$ | Status ($S$) | Kualitas Guru ($G$) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1 | A | 1 | 0 | 0 | 0 | 1 | 80 |
+| 2 | A | 1 | 0 | 0 | 0 | 1 | 80 |
+| 3 | B | 0 | 1 | 0 | 0 | 1 | 70 |
+| 4 | B | 0 | 1 | 0 | 0 | 1 | 70 |
+| 5 | C | 0 | 0 | 1 | 0 | 0 | 90 |
+| 6 | C | 0 | 0 | 1 | 0 | 0 | 90 |
+| 7 | D | 0 | 0 | 0 | 1 | 0 | 60 |
+| 8 | D | 0 | 0 | 0 | 1 | 0 | 60 |
+
+1. **Mengapa variabel *dummy* sekolah dipakai?**
+   Meskipun $S$ dan $G$ tercatat di data, masih ada karakteristik sekolah lain yang tidak terukur (misalnya budaya belajar sekolah). Pendekatan *fixed effects* memakai kolom *dummy* ($D_A, D_B, D_C, D_D$) untuk memberi intersep khusus $\alpha_i$ bagi setiap sekolah agar seluruh heterogenitas antar sekolah terserap.
+2. **Mengapa $S$ dan $G$ tidak dapat diestimasi bersama *dummy* sekolah?**
+   Dari tabel desain di atas, karena nilai variabel level sekolah selalu konstan untuk seluruh siswa di sekolah yang sama, kolom $S$ dan $G$ dapat dibentuk secara eksak dari kolom *dummy*:
    $$
-   \mathbf{X} = \begin{pmatrix}
-   D_1 & D_2 & S \\
-   \hline
-   1 & 0 & 1 \\
-   1 & 0 & 1 \\
-   0 & 1 & 0 \\
-   0 & 1 & 0
-   \end{pmatrix}
+   \mathbf{S} = \mathbf{D}_A + \mathbf{D}_B, \qquad \mathbf{G} = 80\mathbf{D}_A + 70\mathbf{D}_B + 90\mathbf{D}_C + 60\mathbf{D}_D
    $$
-   Kolom $\mathbf{S}$ memenuhi persamaan eksak $\mathbf{S} = 1 \cdot \mathbf{D}_1 + 0 \cdot \mathbf{D}_2$. Secara umum, untuk variabel level sekolah apa pun $\mathbf{w}$ yang nilainya konstan untuk seluruh siswa di dalam sekolah yang sama, selalu berlaku $\mathbf{w} = \sum_{i=1}^M w_i \mathbf{D}_i$. Artinya, $\mathbf{w}$ **kolinear sempurna** dengan gabungan kolom *dummy* sekolah, sehingga matriks $\mathbf{X}^\top \mathbf{X}$ menjadi singular (tidak dapat diinvers) dan koefisien variabel level sekolah tidak dapat diestimasi secara unik.
-2. **Pada model *random effects* (LMM):** matriks $\mathbf{X}$ tidak memuat kolom *dummy* $\mathbf{D}_1, \dots, \mathbf{D}_M$, melainkan hanya memuat kolom intersep populasi $\mathbf{1}$, prediktor siswa, dan prediktor level sekolah $\mathbf{S}$. Kolom-kolom ini bebas linear sehingga $\mathbf{X}^\top \mathbf{V}^{-1}\mathbf{X}$ dapat diinvers dan efek status sekolah dapat diestimasi sebagai bagian dari $\boldsymbol{\beta}$, sementara sisa keragaman antar sekolah ditampung oleh $b_i \sim \mathcal{N}(0, \tau_0^2)$.
+   Hubungan eksak ini adalah **multikolinearitas sempurna**. Akibatnya, matriks $\mathbf{X}^\top \mathbf{X}$ menjadi singular (tidak memiliki invers) sehingga efek status sekolah maupun kualitas guru tidak dapat dipisahkan dari intersep sekolah $\alpha_A, \alpha_B, \alpha_C, \alpha_D$. Sebaliknya, variabel level siswa (seperti ESCS atau jenis kelamin) tetap dapat diestimasi karena nilainya bervariasi antar siswa di dalam sekolah yang sama.
+3. **Mengapa LMM (*random effects*) dapat mengestimasi keduanya?**
+   Pada model *random intercept*:
+   $$
+   y_{ij} = \beta_0 + \beta_1 S_i + \beta_2 G_i + \beta_3 \text{ESCS}_{ij} + b_i + \epsilon_{ij}, \qquad b_i \sim \mathcal{N}(0, \tau_0^2)
+   $$
+   matriks $\mathbf{X}$ tidak memuat kolom *dummy* $D_A, \dots, D_D$. Seluruh prediktor terukur (baik level sekolah $S_i, G_i$ maupun level siswa $\text{ESCS}_{ij}$) masuk ke *fixed effects* $\mathbf{X}_i\boldsymbol{\beta}$, sedangkan sisa heterogenitas antar sekolah yang tidak terjelaskan ditampung pada *random effects* $b_i$. Sebagai catatan penting, pendekatan *random effects* mengasumsikan bahwa efek acak sekolah tidak berkorelasi dengan prediktor dalam model, yaitu $\mathbb{E}[\mathbf{b}_i \mid \mathbf{X}_i] = \mathbf{0}$.
 
 ---
 
