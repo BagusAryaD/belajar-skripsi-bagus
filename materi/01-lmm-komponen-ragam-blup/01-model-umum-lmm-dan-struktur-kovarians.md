@@ -329,3 +329,63 @@ Perhatikan perbedaannya dengan Contoh A: begitu ada *random slope*, ragam margin
 
 1. **(Hitung mini):** Pada model *random intercept* saja ($q = 1$) untuk sebuah sekolah dengan $n_i = 2$ siswa, diketahui $\mathbf{D} = (\tau_0^2) = (25)$ dan $\sigma^2 = 75$. Dengan menuliskan rumus simbolik $\mathbf{V}_i = \mathbf{Z}_i\mathbf{D}\mathbf{Z}_i^\top + \sigma^2\mathbf{I}_{n_i}$ dan pemetaan simbolnya terlebih dahulu, tentukan isi matriks $\mathbf{V}_i \in \mathbb{R}^{2 \times 2}$. Berapakah ragam skor masing-masing siswa, dan berapakah kovarians antara siswa 1 dan siswa 2?
 2. **(Konseptual):** Misalkan pada data PISA 2025 Anda ingin mengestimasi pengaruh variabel level sekolah seperti status sekolah (negeri vs swasta) terhadap skor sains siswa. Jelaskan singkat mengapa variabel status sekolah tersebut **tidak dapat diestimasi** jika efek sekolah dimodelkan menggunakan variabel *dummy* (*fixed effects*), tetapi **dapat diestimasi** jika efek sekolah dimodelkan sebagai *random effects* pada LMM.
+
+---
+
+#### Pembahasan Latihan (Subtopik 1.1)
+
+**Nomor 1:**
+
+**Langkah 1: Tuliskan rumus simbolik umum**
+$$
+\mathbf{V}_i = \mathbf{Z}_i \mathbf{D} \mathbf{Z}_i^\top + \sigma^2 \mathbf{I}_{n_i}
+$$
+
+**Langkah 2: Petakan setiap simbol ke contoh**
+- $n_i = 2$, sehingga $\mathbf{I}_{n_i} = \mathbf{I}_2 \in \mathbb{R}^{2 \times 2}$.
+- $\mathbf{Z}_i = \mathbf{1}_2 = \begin{pmatrix} 1 \\ 1 \end{pmatrix} \in \mathbb{R}^{2 \times 1}$, dan $\mathbf{Z}_i^\top = \begin{pmatrix} 1 & 1 \end{pmatrix} \in \mathbb{R}^{1 \times 2}$.
+- $\mathbf{D} = (\tau_0^2) = (25) \in \mathbb{R}^{1 \times 1}$.
+- $\sigma^2 = 75$.
+
+**Langkah 3: Substitusikan angka dan hitung**
+$$
+\begin{aligned}
+\mathbf{V}_i &= \begin{pmatrix} 1 \\ 1 \end{pmatrix} (25) \begin{pmatrix} 1 & 1 \end{pmatrix} + 75 \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} \\
+&= \begin{pmatrix} 25 & 25 \\ 25 & 25 \end{pmatrix} + \begin{pmatrix} 75 & 0 \\ 0 & 75 \end{pmatrix} \\
+&= \begin{pmatrix} 100 & 25 \\ 25 & 100 \end{pmatrix}
+\end{aligned}
+$$
+
+- **Ragam skor masing-masing siswa** (elemen diagonal utama): $\operatorname{Var}(y_{i1}) = \operatorname{Var}(y_{i2}) = \tau_0^2 + \sigma^2 = 25 + 75 = 100$.
+- **Kovarians antara siswa 1 dan siswa 2** (elemen luar diagonal): $\operatorname{Cov}(y_{i1}, y_{i2}) = \tau_0^2 = 25$.
+
+**Nomor 2:**
+
+Misalkan terdapat $M = 2$ sekolah ($n_1 = n_2 = 2$ siswa). Sekolah 1 berstatus Negeri ($S_1 = 1$) dan Sekolah 2 berstatus Swasta ($S_2 = 0$).
+
+1. **Pada model *fixed effects* (variabel *dummy* sekolah):** matriks $\mathbf{X}$ memuat kolom *dummy* $\mathbf{D}_1$ (bernilai $1$ untuk siswa Sekolah 1) dan $\mathbf{D}_2$ (bernilai $1$ untuk siswa Sekolah 2). Jika kolom status sekolah $\mathbf{S}$ ikut dimasukkan ke dalam $\mathbf{X}$:
+   $$
+   \mathbf{X} = \begin{pmatrix}
+   D_1 & D_2 & S \\
+   \hline
+   1 & 0 & 1 \\
+   1 & 0 & 1 \\
+   0 & 1 & 0 \\
+   0 & 1 & 0
+   \end{pmatrix}
+   $$
+   Kolom $\mathbf{S}$ memenuhi persamaan eksak $\mathbf{S} = 1 \cdot \mathbf{D}_1 + 0 \cdot \mathbf{D}_2$. Secara umum, untuk variabel level sekolah apa pun $\mathbf{w}$ yang nilainya konstan untuk seluruh siswa di dalam sekolah yang sama, selalu berlaku $\mathbf{w} = \sum_{i=1}^M w_i \mathbf{D}_i$. Artinya, $\mathbf{w}$ **kolinear sempurna** dengan gabungan kolom *dummy* sekolah, sehingga matriks $\mathbf{X}^\top \mathbf{X}$ menjadi singular (tidak dapat diinvers) dan koefisien variabel level sekolah tidak dapat diestimasi secara unik.
+2. **Pada model *random effects* (LMM):** matriks $\mathbf{X}$ tidak memuat kolom *dummy* $\mathbf{D}_1, \dots, \mathbf{D}_M$, melainkan hanya memuat kolom intersep populasi $\mathbf{1}$, prediktor siswa, dan prediktor level sekolah $\mathbf{S}$. Kolom-kolom ini bebas linear sehingga $\mathbf{X}^\top \mathbf{V}^{-1}\mathbf{X}$ dapat diinvers dan efek status sekolah dapat diestimasi sebagai bagian dari $\boldsymbol{\beta}$, sementara sisa keragaman antar sekolah ditampung oleh $b_i \sim \mathcal{N}(0, \tau_0^2)$.
+
+---
+
+#### Catatan Tambahan Hasil Diskusi (Subtopik 1.1)
+
+1. **Kasus LMM Non-Standar ($\mathbf{R}_i \neq \sigma^2 \mathbf{I}_{n_i}$):**
+   Pada `demidenko-2013` (Bab 2 Bagian 2.2.1, PDF hlm. 77, serta Bab 4 Bagian 4.3), LMM standar mengasumsikan $\mathbf{R}_i = \sigma^2 \mathbf{I}_{n_i}$. Namun pada kasus non-standar (misalnya data longitudinal / deret waktu berulang pada individu yang sama), galat level-1 antar waktu dapat memiliki **autokorelasi** (seperti struktur AR(1) dengan parameter $\rho$, di mana elemen luar diagonal $\mathbf{R}_i$ berisi $\sigma^2 \rho^{|t-s|} \neq 0$) atau **heteroskedastisitas** (elemen diagonal berbeda). Dampaknya, matriks kovarians marginal tetap mengikuti rumus umum $\mathbf{V}_i = \mathbf{Z}_i\mathbf{D}\mathbf{Z}_i^\top + \mathbf{R}_i$, tetapi invers $\mathbf{V}_i^{-1}$ pada GLS, BLUP, dan *log-likelihood* harus memperhitungkan struktur $\mathbf{R}_i$ beserta parameter tambahannya. Pada data PISA yang bersifat *cross-sectional*, asumsi standar $\mathbf{R}_i = \sigma^2 \mathbf{I}_{n_i}$ sudah memadai.
+
+2. **Makna Model VARCOMP (*Variance Components*):**
+   Pada `demidenko-2013` (Bab 1 Bagian 1.2, PDF hlm. 35, Persamaan 1.8), **VARCOMP** adalah bentuk paling sederhana dari *random effects* tanpa variabel prediktor ($\mathbf{y}_{ij} = \beta_0 + b_i + \epsilon_{ij}$). Model ini memisahkan total ragam respon menjadi dua komponen ragam: ragam antar klaster ($\tau_0^2$) dan ragam dalam klaster ($\sigma^2$), yang menjadi dasar perhitungan *intraclass correlation coefficient* (ICC) di Subtopik 1.2.
+
+3. **Persamaan vs Perbedaan Notasi Intersep $\alpha_i$ pada *Fixed* vs *Random Effects*:**
+   Secara penulisan baris per siswa, baik model *fixed effects* ($y_{ij} = \alpha_i + \beta_1 x_{ij} + \epsilon_{ij}$) maupun *random intercept* ($y_{ij} = \beta_0 + b_i + \beta_1 x_{ij} + \epsilon_{ij} = \alpha_i + \beta_1 x_{ij} + \epsilon_{ij}$) sama-sama memiliki intersep yang berbeda untuk tiap sekolah $i$. Perbedaannya terletak pada status $\alpha_i$: pada *fixed effects*, $\alpha_1, \dots, \alpha_M$ adalah $M$ parameter konstanta yang terpisah dan saling bebas (membutuhkan $M$ kolom *dummy*), sedangkan pada *random intercept*, $\alpha_i = \beta_0 + b_i$ adalah variabel acak yang ditarik dari satu distribusi populasi $\mathcal{N}(\beta_0, \tau_0^2)$ sehingga hanya memerlukan dua parameter ($\beta_0$ dan $\tau_0^2$).
