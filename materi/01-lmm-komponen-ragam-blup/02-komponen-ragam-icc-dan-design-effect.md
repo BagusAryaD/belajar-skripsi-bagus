@@ -289,3 +289,64 @@ Mari kita hitung ragam total, ICC, rasio terskala $d$, DEFF, $N_{\text{eff}}$, d
 
 1. **(Hitung mini):** Pada suatu survei pendidikan yang melibatkan $M = 200$ sekolah dengan masing-masing $n = 25$ siswa (total $N = 5000$ siswa), hasil estimasi *null model* memberikan $\hat{\tau}_0^2 = 1500$ dan $\hat{\sigma}^2 = 4500$. Dengan menuliskan rumus simbolik dan pemetaan simbolnya terlebih dahulu, hitung: (a) ICC $\rho_I$, (b) *design effect* $\text{DEFF}$, dan (c) *effective sample size* $N_{\text{eff}}$.
 2. **(Konseptual):** Seorang peneliti memperoleh nilai ICC yang tampak "kecil", yaitu $\rho_I = 0.05$ ($5\%$ ragam berada di level sekolah), sehingga ia menyimpulkan efek klaster boleh diabaikan dan langsung memakai OLS biasa. Jika rata-rata jumlah siswa per sekolah pada datanya adalah $n = 41$, hitunglah nilai $\text{DEFF}$-nya dan jelaskan mengapa kesimpulan peneliti tersebut keliru.
+
+---
+
+#### Pembahasan Latihan (Subtopik 1.2)
+
+**Nomor 1:**
+
+Pemetaan simbol dari soal: $M = 200$, $n = 25$, $N = Mn = 5000$, $\hat{\tau}_0^2 = 1500$, dan $\hat{\sigma}^2 = 4500$.
+
+- **(a) *Intraclass Correlation Coefficient* ($\rho_I$):**
+  $$
+  \begin{aligned}
+  \rho_I &= \frac{\tau_0^2}{\tau_0^2 + \sigma^2} && \text{[rumus simbolik]} \\
+  &= \frac{1500}{1500 + 4500} = \frac{1500}{6000} = 0.25 && \text{[substitusi } \tau_0^2 = 1500, \, \sigma^2 = 4500\text{]}
+  \end{aligned}
+  $$
+- **(b) *Design Effect* ($\text{DEFF}$):**
+  $$
+  \begin{aligned}
+  \text{DEFF} &= 1 + (n - 1)\rho_I && \text{[rumus simbolik]} \\
+  &= 1 + (25 - 1)(0.25) && \text{[substitusi } n = 25, \, \rho_I = 0.25\text{]} \\
+  &= 1 + 24 \times 0.25 = 1 + 6 = 7
+  \end{aligned}
+  $$
+  (Perhatikan suku $1 +$ di depan: $(n - 1)\rho_I = 6$ adalah *tambahan* inflasi ragamnya, sehingga $\text{DEFF}$ totalnya adalah $1 + 6 = 7$.)
+- **(c) *Effective Sample Size* ($N_{\text{eff}}$):**
+  $$
+  \begin{aligned}
+  N_{\text{eff}} &= \frac{N}{\text{DEFF}} && \text{[rumus simbolik]} \\
+  &= \frac{5000}{7} \approx 714.3 && \text{[substitusi } N = 5000, \, \text{DEFF} = 7\text{]}
+  \end{aligned}
+  $$
+
+**Nomor 2:**
+
+Pemetaan simbol: $\rho_I = 0.05$ dan $n = 41$.
+
+$$
+\begin{aligned}
+\text{DEFF} &= 1 + (n - 1)\rho_I && \text{[rumus simbolik]} \\
+&= 1 + (41 - 1)(0.05) = 1 + 40 \times 0.05 = 1 + 2 = 3
+\end{aligned}
+$$
+
+Kesimpulan peneliti tersebut keliru karena besarnya dampak klaster tidak hanya ditentukan oleh $\rho_I$, melainkan oleh perkalian $(n - 1)\rho_I$. Walaupun $\rho_I = 0.05$ terlihat kecil, ukuran klaster $n = 41$ membuat $\text{DEFF} = 3$. Artinya, ragam penduga di bawah data berklaster sebenarnya $3$ kali lebih besar daripada yang diasumsikan OLS. Jika ia tetap memakai OLS biasa, *standard error* yang dilaporkan akan terlalu kecil sebesar $\sqrt{3} \approx 1.732$ kali dibandingkan *standard error* sebenarnya, sehingga uji signifikansi menjadi terlalu mudah menolak $H_0$ (selang kepercayaan terlalu sempit).
+
+<div style="page-break-before: always;"></div>
+
+#### Catatan Tambahan Hasil Diskusi (Subtopik 1.2)
+
+1. **Interpretasi $\text{DEFF}$ dan $N_{\text{eff}}$ dalam Konteks OLS vs *Mixed Model*:**
+   Selain digunakan dalam perencanaan survei (*sampling*), $\text{DEFF}$ dan $N_{\text{eff}}$ memiliki arti langsung saat kita membandingkan model satu level (OLS) dengan *linear mixed models* (LMM):
+   - **Mengapa OLS gagal pada penduga level-2?** Pada regresi OLS, rumus ragam klasik $\sigma^2(\mathbf{X}^\top\mathbf{X})^{-1}$ menganggap seolah-olah seluruh $N$ siswa memberikan informasi yang saling bebas. Padahal, untuk rata-rata global maupun koefisien prediktor yang hanya bervariasi di level sekolah (`snijders-2012`, Bagian 11, PDF hlm. 77), informasi efektif yang tersedia hanyalah sekitar $N_{\text{eff}} = N / \text{DEFF}$ (bukan $N$). Akibatnya, OLS menghasilkan *standard error* yang terlalu kecil sebesar $\sqrt{\text{DEFF}}$ kali.
+   - **Bagaimana *mixed model* (LMM) menanganinya?** LMM tidak menyusutkan jumlah baris data menjadi $N_{\text{eff}}$, melainkan langsung memodelkan korelasi antar siswa dalam sekolah melalui matriks kovarians $\mathbf{V}_i = \mathbf{Z}_i\mathbf{D}\mathbf{Z}_i^\top + \sigma^2\mathbf{I}_{n_i}$ (`demidenko-2013`, Bab 2 Bagian 2.4.2, PDF hlm. 101). Dengan memasukkan $\mathbf{V}_i^{-1}$ ke estimator GLS $(\mathbf{X}^\top\mathbf{V}^{-1}\mathbf{X})^{-1}$, LMM secara otomatis menimbang kontribusi informasi antar sekolah dan dalam sekolah secara tepat sehingga *standard error* prediktor level sekolah kembali realistis.
+
+2. **Angka Nyata Eksplorasi Awal Data Sains PISA (`Analisis/scie/01_klaster/`):**
+   Pada tahap diagnostik klaster cabang `scie/` (`Analisis/scie/01_klaster/out/laporan.md`), model kosong (*null model*) `PV1SCIE ~ 1 + (1 | schid)` dijalankan pada $N = 13250$ siswa dari $M = 419$ sekolah (rata-rata $\bar{n} = 31.62$ siswa per sekolah), dan diperoleh hasil berikut:
+   - $\hat{\tau}^2 = 1897.08$ (simpangan baku antar sekolah $\sqrt{1897.08} \approx 43.6$ poin pada skala PISA) dan $\hat{\sigma}^2 = 3014.49$.
+   - $\text{ICC} = \frac{1897.08}{1897.08 + 3014.49} = 0.3862$, artinya **$38.62\%$** keragaman skor sains siswa berada di level antar sekolah (jauh di atas kisaran umum $0.05$ sampai $0.25$ pada `snijders-2012`, Bagian 4, PDF hlm. 12).
+   - $\text{DEFF}_{\text{klaster}} = 1 + (31.62 - 1) \times 0.3862 = 12.83$.
+   - Akibatnya, ukuran sampel efektif untuk rata-rata skor sains dari $13250$ siswa menyusut menjadi $N_{\text{eff}} = \frac{13250}{12.83} \approx 1033$ siswa. Jika digabungkan dengan efek bobot survei ($\text{DEFF}_{\text{bobot}} = 2.02$), total inflasi ragam mencapai $\text{DEFF}_{\text{total}} = 25.96$. Angka empiris ini membuktikan secara langsung bahwa pemodelan satu level (OLS atau *random forest* standar tanpa *random effects*) sangat tidak memadai untuk data sains PISA Indonesia.

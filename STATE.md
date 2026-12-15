@@ -11,7 +11,7 @@
 | Modul | Topik | Status | Sumber utama | Catatan |
 |---|---|---|---|---|
 | 0 | Penyegaran Fondasi (OLS/GLS, Normal Multivariat, MLE) | tuntas (Subtopik 0.1 dan 0.2 selesai beserta pembahasan latihan) | `demidenko-2013` (pendamping) | Ditambahkan sesuai hasil asesmen baseline |
-| 1 | LMM, Komponen Ragam, dan BLUP | sedang berjalan (Subtopik 1.1 tuntas, Subtopik 1.2 ditulis, menunggu diskusi dan latihan) | `demidenko-2013` | Lanjut dengan `demidenko-2013`; terminologi ICC & *design effect* di 1.2 didampingi `snijders-2012` |
+| 1 | LMM, Komponen Ragam, dan BLUP | sedang berjalan (Subtopik 1.1 dan 1.2 tuntas; lanjut ke Subtopik 1.3) | `demidenko-2013` | Lanjut dengan `demidenko-2013`; terminologi ICC & *design effect* di 1.2 didampingi `snijders-2012` |
 | 2 | Algoritma EM pada LMM | belum dimulai | `wu-2010` + `hajjem-2011` | Mulai EM dari nol, konfirmasi sumber hulu (Wu & Zhang 2006 / Laird & Ware 1982) sebelum mulai |
 | 3 | CART, *Random Forest*, OOB, `sample_weight` | belum dimulai | `breiman-2001` (+ `hastie-2009`) | Bedakan kriteria regresi (MSE) vs klasifikasi (Gini), kenalkan OOB dari nol, konfirmasi sumber hulu CART (Breiman et al. 1984) sebelum mulai |
 | 4 | MERT, RE-EM *Tree*, dan MERF | belum dimulai | `hajjem-2014` (`hajjem-2011`, `sela-2012`) | Sumber primer lengkap di `ref/` |
@@ -29,5 +29,5 @@
 
 ## Langkah berikutnya
 
-1. Diskusi dan latihan cek pemahaman **Modul 1, Subtopik 1.2** (`materi/01-lmm-komponen-ragam-blup/02-komponen-ragam-icc-dan-design-effect.md`).
-2. Setelah Subtopik 1.2 tuntas, lanjut ke **Subtopik 1.3** (GLS, penurunan BLUP $\hat{\mathbf{b}}_i$, dan efek *shrinkage*).
+1. Mulai **Modul 1, Subtopik 1.3**: estimasi *fixed effects* (GLS) serta penurunan *best linear unbiased predictor* (BLUP) $\hat{\mathbf{b}}_i$ dan efek *shrinkage* (`demidenko-2013`, Bab 2 Bagian 2.2.5 dan Bab 3 Bagian 3.7).
+2. Setelah Subtopik 1.3 tuntas, lanjut ke **Subtopik 1.4** (perbedaan ML dan REML).

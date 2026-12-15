@@ -96,10 +96,14 @@ Untuk setiap subtopik di dalam file `materi/0N-<nama-modul>/0M-<nama-subtopik>.m
    yang memakai konsep tersebut.
 7. **Cek pemahaman singkat dan arsip pembahasan:** tutup subtopik dengan 1
    sampai 2 pertanyaan konseptual atau hitung kecil. Setelah pengguna menjawab
-   dan dikoreksi, tuliskan pembahasan rapi latihan beserta catatan tambahan
-   penting hasil diskusi (yang sudah diverifikasi ke halaman PDF sumber utama)
-   langsung ke bagian akhir subtopik di file
-   `materi/0N-<nama-modul>/0M-<nama-subtopik>.md`.
+   dan dikoreksi, tuliskan pembahasan rapi latihan langsung di bawah bagian
+   latihan pada file `materi/0N-<nama-modul>/0M-<nama-subtopik>.md`. Apabila
+   ada catatan tambahan penting hasil diskusi (yang sudah diverifikasi ke halaman
+   PDF sumber utama) yang ditambahkan setelah pembahasan latihan, letakkan
+   catatan tambahan tersebut di bagian paling akhir dan beri pemisah halaman baru
+   (`<div style="page-break-before: always;"></div>`) tepat sebelum bagian
+   catatan tambahan agar saat dicetak ke PDF tidak menggeser halaman materi dan
+   pembahasan yang sudah ada.
 
 Jika pengguna meminta simulasi/hitung mini, buat skrip kecil yang mudah dibaca
 di `latihan/` (R atau Python) dengan komentar bahasa Indonesia.
