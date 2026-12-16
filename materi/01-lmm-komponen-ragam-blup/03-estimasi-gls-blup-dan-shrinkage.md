@@ -319,7 +319,7 @@ Meskipun kedua sekolah sama-sama memiliki rata-rata skor $540$, prediksi BLUP un
 1. Misalkan pada model *random intercept* diketahui $\hat{\beta}_0 = 450$, $\tau_0^2 = 500$, dan $\sigma^2 = 2000$. Sekolah C memiliki $n_C = 4$ siswa dengan rata-rata skor $\bar{y}_C = 510$, sedangkan Sekolah D memiliki $n_D = 16$ siswa dengan rata-rata skor yang sama ($\bar{y}_D = 510$). Hitunglah faktor *shrinkage* $\lambda_C$ dan $\lambda_D$, serta prediksi BLUP $\hat{b}_C$ dan $\hat{b}_D$!
 2. Mengapa dalam rumus $\hat{\mathbf{b}}_i = (\mathbf{Z}_i^\top \mathbf{Z}_i + \sigma^2 \mathbf{D}^{-1})^{-1} \mathbf{Z}_i^\top (\mathbf{y}_i - \mathbf{X}_i \hat{\boldsymbol{\beta}}_{\text{GLS}})$, prediksi $\hat{\mathbf{b}}_i$ tetap dapat dihitung secara unik meskipun sebuah sekolah hanya memiliki $n_i = 1$ siswa sementara jumlah *random effects* adalah $q = 2$ (misalnya *random intercept* dan *random slope*)? Jelaskan dari sudut pandang matriks dan penalti *ridge*!
 
-### Pembahasan Latihan
+#### Pembahasan Latihan (Subtopik 1.3)
 
 1. **Perhitungan faktor *shrinkage* dan prediksi BLUP untuk Sekolah C dan Sekolah D:**
    Gunakan rumus simbolik faktor *shrinkage* dan BLUP *random intercept*:
@@ -357,49 +357,17 @@ Meskipun kedua sekolah sama-sama memiliki rata-rata skor $540$, prediksi BLUP un
 
 <div style="page-break-before: always;"></div>
 
-## 8. Catatan Tambahan Hasil Diskusi
+#### Catatan Tambahan Hasil Diskusi (Subtopik 1.3)
 
-### 8.1 Hubungan Dua Bentuk Rumus BLUP pada Bagian 3 dan Bagian 5.1
+1. **Hubungan Dua Bentuk Rumus BLUP pada Bagian 3 dan Bagian 5.1:**
+   Pada Bagian 3, kita memperoleh **dua penulisan berbeda dari rumus BLUP yang sama persis secara aljabar** (`demidenko-2013`, Bab 3 Bagian 3.7, Persamaan 3.51 dan Persamaan 3.52, hlm. PDF 176): bentuk matriks $n_i \times n_i$ dari ekspektasi bersyarat normal multivariat $\hat{\mathbf{b}}_i = \mathbf{D} \mathbf{Z}_i^\top \mathbf{V}_i^{-1} (\mathbf{y}_i - \mathbf{X}_i \hat{\boldsymbol{\beta}}_{\text{GLS}})$ dan bentuk reduksi dimensi $q \times q$ dari identitas Woodbury / *penalized least squares* $\hat{\mathbf{b}}_i = (\mathbf{Z}_i^\top \mathbf{Z}_i + \sigma^2 \mathbf{D}^{-1})^{-1} \mathbf{Z}_i^\top (\mathbf{y}_i - \mathbf{X}_i \hat{\boldsymbol{\beta}}_{\text{GLS}})$. Pada model *random intercept* ($q = 1$), bentuk kedua langsung menyederhana menjadi rumus skalar *shrinkage* $\hat{b}_i = \frac{n_i \tau_0^2}{n_i \tau_0^2 + \sigma^2}(\bar{y}_i - \bar{\mathbf{x}}_i^\top \hat{\boldsymbol{\beta}}_{\text{GLS}})$. Di Bagian 5.1, kita sengaja menghitung $\hat{b}_A$ dengan kedua bentuk (invers $\mathbf{V}_A^{-1}$ ukuran $2 \times 2$ dan rumus skalar *shrinkage*) untuk membuktikan secara numerik bahwa keduanya setara dan sama-sama menghasilkan $+30$. Dalam praktik komputasi, bentuk kedua lebih disukai karena hanya menginverskan matriks $q \times q$.
 
-Pada Bagian 3, kita memperoleh **dua penulisan berbeda dari rumus BLUP yang sama persis secara aljabar** (`demidenko-2013`, Bab 3 Bagian 3.7, Persamaan 3.51 dan Persamaan 3.52, hlm. PDF 176):
+2. **Makna "Ragam *Random Effects* Menuju Tak Hingga ($\mathbf{D} \to \infty$)" pada Kasus Nyata:**
+   Dalam data pendidikan nyata, ragam skor antarsekolah tidak pernah bernilai tak hingga secara harfiah. Limit $\mathbf{D} \to \infty$ (atau $\tau_0^2 \to \infty$ pada *random intercept*) adalah **kasus batas matematis** (`demidenko-2013`, Bab 2 Bagian 2.2.4, Persamaan 2.31, hlm. PDF 80–81) untuk membandingkan LMM dengan pendekatan *fixed effects* (*dummy* sekolah). Secara substantif, menetapkan $\tau_0^2 \to \infty$ berarti kita menyatakan perbedaan antarsekolah boleh sebesar apa pun tanpa batas dan informasi dari sekolah lain sama sekali tidak digunakan. Akibatnya, penalti *ridge* hilang ($\sigma^2 / \tau_0^2 \to 0$) dan faktor *shrinkage* menjadi $\lambda_i \to 1$, sehingga prediksi setiap sekolah bergantung $100\%$ pada rata-rata sampel siswanya sendiri (*no pooling*, setara dengan memasang *dummy* terpisah untuk setiap sekolah).
 
-1. **Bentuk matriks $n_i \times n_i$ (dari ekspektasi bersyarat normal multivariat):**
+3. **Makna "Penalti *Ridge* yang Menghukum $\mathbf{b}_i$ yang Terlalu Jauh dari $0$":**
+   Dalam model *random intercept* $y_{ij} = (\beta_0 + b_i) + \dots + \epsilon_{ij}$, nilai $b_i$ adalah **penyimpangan rata-rata sekolah ke-$i$ dari rata-rata populasi** ($b_i = 0$ berarti tepat di rata-rata populasi, sedangkan $|b_i|$ sangat besar seperti $+200$ atau $-200$ berarti mengklaim sekolah tersebut sangat ekstrem). Pada $q = 1$, fungsi objektif *penalized least squares* berbentuk:
    $$
-   \hat{\mathbf{b}}_i = \mathbf{D} \mathbf{Z}_i^\top \mathbf{V}_i^{-1} \left( \mathbf{y}_i - \mathbf{X}_i \hat{\boldsymbol{\beta}}_{\text{GLS}} \right)
+   L_i(b_i) = \underbrace{\frac{1}{\sigma^2} \sum_{j=1}^{n_i} \left( e_{ij} - b_i \right)^2}_{\text{biaya ketidakcocokan terhadap data sekolah } i} + \underbrace{\frac{b_i^2}{\tau_0^2}}_{\text{penalti } \textit{ridge}}
    $$
-2. **Bentuk reduksi dimensi $q \times q$ (dari identitas Woodbury dan *penalized least squares*):**
-   $$
-   \hat{\mathbf{b}}_i = \left( \mathbf{Z}_i^\top \mathbf{Z}_i + \sigma^2 \mathbf{D}^{-1} \right)^{-1} \mathbf{Z}_i^\top \left( \mathbf{y}_i - \mathbf{X}_i \hat{\boldsymbol{\beta}}_{\text{GLS}} \right)
-   $$
-
-Pada model *random intercept* ($q = 1$), Bentuk (2) langsung menyederhana menjadi rumus skalar *shrinkage* $\hat{b}_i = \frac{n_i \tau_0^2}{n_i \tau_0^2 + \sigma^2}(\bar{y}_i - \bar{\mathbf{x}}_i^\top \hat{\boldsymbol{\beta}}_{\text{GLS}})$.
-
-Alasan di Bagian 5.1 kita menghitung $\hat{b}_A$ memakai Bentuk (1) ($\mathbf{D}\mathbf{Z}_A^\top \mathbf{V}_A^{-1}\mathbf{e}_A$ dengan invers $\mathbf{V}_A^{-1}$ berukuran $2 \times 2$) lalu menghitungnya lagi memakai rumus skalar *shrinkage* (Bentuk 2) adalah untuk **membuktikan secara numerik bahwa kedua rumus tersebut setara** dan sama-sama menghasilkan $+30$. Dalam praktik komputasi perangkat lunak, Bentuk (2) lebih disukai karena hanya menginverskan matriks $q \times q$, bukan $n_i \times n_i$.
-
-### 8.2 Makna "Ragam *Random Effects* Menuju Tak Hingga ($\mathbf{D} \to \infty$)" pada Kasus Nyata
-
-Dalam data pendidikan nyata, ragam skor antarsekolah tentu tidak pernah benar-benar bernilai tak hingga. Kondisi limit $\mathbf{D} \to \infty$ (atau $\tau_0^2 \to \infty$ pada *random intercept*) adalah **kasus batas matematis** (`demidenko-2013`, Bab 2 Bagian 2.2.4, Persamaan 2.31, hlm. PDF 80–81) untuk melihat hubungan antara LMM dan pendekatan *fixed effects* (memasang *dummy* per sekolah).
-
-Secara substantif, menetapkan $\tau_0^2 \to \infty$ berarti kita menyatakan bahwa **perbedaan antarsekolah boleh sebesar apa pun tanpa batas** dan informasi dari sekolah lain sama sekali tidak relevan untuk membantu memprediksi sekolah ke-$i$. Akibat matematisnya:
-- Suku penalti *ridge* hilang karena $\sigma^2 / \tau_0^2 \to 0$.
-- Faktor *shrinkage* menjadi $\lambda_i = \frac{n_i \tau_0^2}{n_i \tau_0^2 + \sigma^2} \to 1$.
-
-Pada kasus nyata, kondisi ini setara dengan pendekatan ***no pooling*** (memasang variabel *dummy* terpisah untuk setiap sekolah): prediksi setiap sekolah bergantung $100\%$ pada rata-rata sampel siswanya sendiri tanpa sedikit pun ditarik menuju rata-rata populasi.
-
-### 8.3 Makna "Penalti *Ridge* yang Menghukum $\mathbf{b}_i$ yang Terlalu Jauh dari $0$"
-
-Ingat kembali definisi *random intercept* dalam model $y_{ij} = (\beta_0 + b_i) + \dots + \epsilon_{ij}$: nilai $b_i$ adalah **penyimpangan rata-rata sekolah ke-$i$ dari rata-rata populasi**.
-- Jika $b_i = 0$, artinya sekolah ke-$i$ persis berada di rata-rata populasi.
-- Jika $|b_i|$ sangat besar (misalnya $b_i = +200$ atau $b_i = -200$), artinya kita mengklaim sekolah tersebut sangat ekstrem jauh di atas atau jauh di bawah sekolah-sekolah lain.
-
-Pada kasus *random intercept* ($q = 1$), fungsi objektif *penalized least squares* (Bagian 3.2) untuk sekolah ke-$i$ berbentuk:
-
-$$
-L_i(b_i) = \underbrace{\frac{1}{\sigma^2} \sum_{j=1}^{n_i} \left( e_{ij} - b_i \right)^2}_{\text{biaya ketidakcocokan terhadap data sekolah } i} + \underbrace{\frac{b_i^2}{\tau_0^2}}_{\text{penalti } \textit{ridge}}
-$$
-
-dengan $e_{ij} = y_{ij} - \mathbf{x}_{ij}^\top \boldsymbol{\beta}$. Karena algoritma optimasi bertugas **meminimumkan** total $L_i(b_i)$, muncul tarik-menarik antara dua biaya:
-1. Untuk memperkecil suku pertama, $b_i$ ingin bergerak menuju rata-rata residual mentah sekolah ($\bar{e}_i$).
-2. Namun, semakin jauh $b_i$ bergeser dari $0$, semakin besar pula kuadrat $b_i^2$, sehingga suku kedua $\frac{b_i^2}{\tau_0^2}$ membengkak dan menaikkan total kerugian $L_i(b_i)$. Inilah arti kata **"menghukum"** dalam optimasi: klaim bahwa sebuah sekolah sangat ekstrem ($|b_i|$ besar) dikenakan "denda" kuadratik.
-
-Akibatnya, titik minimum $L_i(b_i)$ tidak pernah jatuh tepat di rata-rata mentah $\bar{e}_i$, melainkan tertahan lebih dekat ke $0$ ($\hat{b}_i = \lambda_i \bar{e}_i$). Model baru mengizinkan $\hat{b}_i$ menjauh dari $0$ apabila jumlah siswa $n_i$ cukup banyak sehingga penurunan pada suku pertama sanggup mengalahkan kenaikan penalti $\frac{b_i^2}{\tau_0^2}$.
+   dengan $e_{ij} = y_{ij} - \mathbf{x}_{ij}^\top \boldsymbol{\beta}$. Karena algoritma optimasi bertugas **meminimumkan** total $L_i(b_i)$, setiap upaya menggeser $b_i$ menjauh dari $0$ membuat suku $\frac{b_i^2}{\tau_0^2}$ membengkak kuadratik (inilah arti "dihukum"). Akibatnya, titik minimum tidak jatuh tepat di rata-rata mentah $\bar{e}_i$, melainkan tertahan lebih dekat ke $0$ ($\hat{b}_i = \lambda_i \bar{e}_i$), dan model baru mengizinkan $|\hat{b}_i|$ besar jika jumlah siswa $n_i$ cukup banyak untuk mengalahkan kenaikan penalti tersebut.

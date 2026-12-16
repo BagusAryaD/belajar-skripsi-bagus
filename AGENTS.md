@@ -103,7 +103,11 @@ Untuk setiap subtopik di dalam file `materi/0N-<nama-modul>/0M-<nama-subtopik>.m
    catatan tambahan tersebut di bagian paling akhir dan beri pemisah halaman baru
    (`<div style="page-break-before: always;"></div>`) tepat sebelum bagian
    catatan tambahan agar saat dicetak ke PDF tidak menggeser halaman materi dan
-   pembahasan yang sudah ada.
+   pembahasan yang sudah ada. Format bagian catatan tambahan **wajib ringkas**
+   seperti pada Subtopik 1.1: gunakan satu heading kecil
+   `#### Catatan Tambahan Hasil Diskusi (Subtopik X.Y)` diikuti daftar bernomor
+   (`1. **Judul singkat:** ...`), bukan heading besar `##` atau subheading `###`
+   per poin agar tidak memakan tempat.
 
 Jika pengguna meminta simulasi/hitung mini, buat skrip kecil yang mudah dibaca
 di `latihan/` (R atau Python) dengan komentar bahasa Indonesia.
