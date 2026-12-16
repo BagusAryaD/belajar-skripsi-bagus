@@ -359,8 +359,33 @@ Meskipun kedua sekolah sama-sama memiliki rata-rata skor $540$, prediksi BLUP un
 
 #### Catatan Tambahan Hasil Diskusi (Subtopik 1.3)
 
-1. **Hubungan Dua Bentuk Rumus BLUP pada Bagian 3 dan Bagian 5.1:**
-   Pada Bagian 3, kita memperoleh **dua penulisan berbeda dari rumus BLUP yang sama persis secara aljabar** (`demidenko-2013`, Bab 3 Bagian 3.7, Persamaan 3.51 dan Persamaan 3.52, hlm. PDF 176): bentuk matriks $n_i \times n_i$ dari ekspektasi bersyarat normal multivariat $\hat{\mathbf{b}}_i = \mathbf{D} \mathbf{Z}_i^\top \mathbf{V}_i^{-1} (\mathbf{y}_i - \mathbf{X}_i \hat{\boldsymbol{\beta}}_{\text{GLS}})$ dan bentuk reduksi dimensi $q \times q$ dari identitas Woodbury / *penalized least squares* $\hat{\mathbf{b}}_i = (\mathbf{Z}_i^\top \mathbf{Z}_i + \sigma^2 \mathbf{D}^{-1})^{-1} \mathbf{Z}_i^\top (\mathbf{y}_i - \mathbf{X}_i \hat{\boldsymbol{\beta}}_{\text{GLS}})$. Pada model *random intercept* ($q = 1$), bentuk kedua langsung menyederhana menjadi rumus skalar *shrinkage* $\hat{b}_i = \frac{n_i \tau_0^2}{n_i \tau_0^2 + \sigma^2}(\bar{y}_i - \bar{\mathbf{x}}_i^\top \hat{\boldsymbol{\beta}}_{\text{GLS}})$. Di Bagian 5.1, kita sengaja menghitung $\hat{b}_A$ dengan kedua bentuk (invers $\mathbf{V}_A^{-1}$ ukuran $2 \times 2$ dan rumus skalar *shrinkage*) untuk membuktikan secara numerik bahwa keduanya setara dan sama-sama menghasilkan $+30$. Dalam praktik komputasi, bentuk kedua lebih disukai karena hanya menginverskan matriks $q \times q$.
+1. **Penurunan Aljabar dari Bentuk 1 ke Bentuk 2 Rumus BLUP (Bagian 3 dan Bagian 5.1):**
+   Pada Bagian 3, kita menjumpai dua bentuk rumus BLUP (`demidenko-2013`, Bab 3 Bagian 3.7, Persamaan 3.51 dan Persamaan 3.52, hlm. PDF 176): Bentuk 1 ($\mathbf{D} \mathbf{Z}_i^\top \mathbf{V}_i^{-1} \mathbf{e}_i$) dan Bentuk 2 ($(\mathbf{Z}_i^\top \mathbf{Z}_i + \sigma^2 \mathbf{D}^{-1})^{-1} \mathbf{Z}_i^\top \mathbf{e}_i$), dengan $\mathbf{e}_i = \mathbf{y}_i - \mathbf{X}_i \hat{\boldsymbol{\beta}}_{\text{GLS}}$ dan $\mathbf{V}_i = \mathbf{Z}_i \mathbf{D} \mathbf{Z}_i^\top + \sigma^2 \mathbf{I}_{n_i}$. Karena vektor $\mathbf{e}_i$ di sebelah kanan sudah identik, keduanya terbukti sama persis secara aljabar melalui penurunan matriks berikut:
+   - **Langkah 1 (uraikan perkalian $(\mathbf{Z}_i^\top \mathbf{Z}_i + \sigma^2 \mathbf{D}^{-1})\mathbf{D}\mathbf{Z}_i^\top$):**
+     $$
+     \begin{aligned}
+     \left(\mathbf{Z}_i^\top \mathbf{Z}_i + \sigma^2 \mathbf{D}^{-1}\right) \mathbf{D} \mathbf{Z}_i^\top
+     &= \mathbf{Z}_i^\top \mathbf{Z}_i \mathbf{D} \mathbf{Z}_i^\top + \sigma^2 \mathbf{D}^{-1} \mathbf{D} \mathbf{Z}_i^\top && \text{(sifat distributif matriks)} \\
+     &= \mathbf{Z}_i^\top \mathbf{Z}_i \mathbf{D} \mathbf{Z}_i^\top + \sigma^2 \mathbf{I}_q \mathbf{Z}_i^\top && \text{(sifat invers: } \mathbf{D}^{-1}\mathbf{D} = \mathbf{I}_q\text{)} \\
+     &= \mathbf{Z}_i^\top \mathbf{Z}_i \mathbf{D} \mathbf{Z}_i^\top + \sigma^2 \mathbf{Z}_i^\top \mathbf{I}_{n_i} && \text{(sifat identitas: } \mathbf{I}_q \mathbf{Z}_i^\top = \mathbf{Z}_i^\top \mathbf{I}_{n_i}\text{)} \\
+     &= \mathbf{Z}_i^\top \left(\mathbf{Z}_i \mathbf{D} \mathbf{Z}_i^\top + \sigma^2 \mathbf{I}_{n_i}\right) && \text{(memfaktorkan } \mathbf{Z}_i^\top \text{ ke kiri)} \\
+     &= \mathbf{Z}_i^\top \mathbf{V}_i && \text{(definisi } \mathbf{V}_i = \mathbf{Z}_i \mathbf{D} \mathbf{Z}_i^\top + \sigma^2 \mathbf{I}_{n_i}\text{)}
+     \end{aligned}
+     $$
+   - **Langkah 2 (kalikan kedua ruas dari kiri dengan $(\mathbf{Z}_i^\top \mathbf{Z}_i + \sigma^2 \mathbf{D}^{-1})^{-1}$):** menggunakan sifat $\mathbf{A}^{-1}\mathbf{A} = \mathbf{I}_q$, diperoleh:
+     $$
+     \mathbf{D} \mathbf{Z}_i^\top = \left(\mathbf{Z}_i^\top \mathbf{Z}_i + \sigma^2 \mathbf{D}^{-1}\right)^{-1} \mathbf{Z}_i^\top \mathbf{V}_i
+     $$
+   - **Langkah 3 (kalikan kedua ruas dari kanan dengan $\mathbf{V}_i^{-1}$):** menggunakan sifat $\mathbf{V}_i \mathbf{V}_i^{-1} = \mathbf{I}_{n_i}$, diperoleh kesamaan matriks pengali:
+     $$
+     \mathbf{D} \mathbf{Z}_i^\top \mathbf{V}_i^{-1} = \left(\mathbf{Z}_i^\top \mathbf{Z}_i + \sigma^2 \mathbf{D}^{-1}\right)^{-1} \mathbf{Z}_i^\top
+     $$
+   - **Langkah 4 (kalikan kedua ruas dari kanan dengan $\mathbf{e}_i = \mathbf{y}_i - \mathbf{X}_i \hat{\boldsymbol{\beta}}_{\text{GLS}}$):**
+     $$
+     \underbrace{\mathbf{D} \mathbf{Z}_i^\top \mathbf{V}_i^{-1} \left(\mathbf{y}_i - \mathbf{X}_i \hat{\boldsymbol{\beta}}_{\text{GLS}}\right)}_{\text{Bentuk 1 (invers } n_i \times n_i\text{)}}
+     = \underbrace{\left(\mathbf{Z}_i^\top \mathbf{Z}_i + \sigma^2 \mathbf{D}^{-1}\right)^{-1} \mathbf{Z}_i^\top \left(\mathbf{y}_i - \mathbf{X}_i \hat{\boldsymbol{\beta}}_{\text{GLS}}\right)}_{\text{Bentuk 2 (invers } q \times q\text{)}}
+     $$
+   Pada model *random intercept* ($q = 1$), Bentuk 2 langsung menyederhana menjadi rumus skalar *shrinkage* $\frac{n_i \tau_0^2}{n_i \tau_0^2 + \sigma^2}(\bar{y}_i - \bar{\mathbf{x}}_i^\top \hat{\boldsymbol{\beta}}_{\text{GLS}})$. Itulah sebabnya di Bagian 5.1, menghitung $\hat{b}_A$ memakai Bentuk 1 (invers $\mathbf{V}_A^{-1}$ ukuran $2 \times 2$) maupun memakai rumus skalar *shrinkage* (Bentuk 2) menghasilkan angka yang sama persis ($+30$).
 
 2. **Makna "Ragam *Random Effects* Menuju Tak Hingga ($\mathbf{D} \to \infty$)" pada Kasus Nyata:**
    Dalam data pendidikan nyata, ragam skor antarsekolah tidak pernah bernilai tak hingga secara harfiah. Limit $\mathbf{D} \to \infty$ (atau $\tau_0^2 \to \infty$ pada *random intercept*) adalah **kasus batas matematis** (`demidenko-2013`, Bab 2 Bagian 2.2.4, Persamaan 2.31, hlm. PDF 80–81) untuk membandingkan LMM dengan pendekatan *fixed effects* (*dummy* sekolah). Secara substantif, menetapkan $\tau_0^2 \to \infty$ berarti kita menyatakan perbedaan antarsekolah boleh sebesar apa pun tanpa batas dan informasi dari sekolah lain sama sekali tidak digunakan. Akibatnya, penalti *ridge* hilang ($\sigma^2 / \tau_0^2 \to 0$) dan faktor *shrinkage* menjadi $\lambda_i \to 1$, sehingga prediksi setiap sekolah bergantung $100\%$ pada rata-rata sampel siswanya sendiri (*no pooling*, setara dengan memasang *dummy* terpisah untuk setiap sekolah).
