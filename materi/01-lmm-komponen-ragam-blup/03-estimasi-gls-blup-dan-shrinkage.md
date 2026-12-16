@@ -318,3 +318,88 @@ Meskipun kedua sekolah sama-sama memiliki rata-rata skor $540$, prediksi BLUP un
 
 1. Misalkan pada model *random intercept* diketahui $\hat{\beta}_0 = 450$, $\tau_0^2 = 500$, dan $\sigma^2 = 2000$. Sekolah C memiliki $n_C = 4$ siswa dengan rata-rata skor $\bar{y}_C = 510$, sedangkan Sekolah D memiliki $n_D = 16$ siswa dengan rata-rata skor yang sama ($\bar{y}_D = 510$). Hitunglah faktor *shrinkage* $\lambda_C$ dan $\lambda_D$, serta prediksi BLUP $\hat{b}_C$ dan $\hat{b}_D$!
 2. Mengapa dalam rumus $\hat{\mathbf{b}}_i = (\mathbf{Z}_i^\top \mathbf{Z}_i + \sigma^2 \mathbf{D}^{-1})^{-1} \mathbf{Z}_i^\top (\mathbf{y}_i - \mathbf{X}_i \hat{\boldsymbol{\beta}}_{\text{GLS}})$, prediksi $\hat{\mathbf{b}}_i$ tetap dapat dihitung secara unik meskipun sebuah sekolah hanya memiliki $n_i = 1$ siswa sementara jumlah *random effects* adalah $q = 2$ (misalnya *random intercept* dan *random slope*)? Jelaskan dari sudut pandang matriks dan penalti *ridge*!
+
+### Pembahasan Latihan
+
+1. **Perhitungan faktor *shrinkage* dan prediksi BLUP untuk Sekolah C dan Sekolah D:**
+   Gunakan rumus simbolik faktor *shrinkage* dan BLUP *random intercept*:
+   $$
+   \lambda_i = \frac{n_i \tau_0^2}{n_i \tau_0^2 + \sigma^2}, \qquad \hat{b}_i = \lambda_i \left(\bar{y}_i - \hat{\beta}_0\right)
+   $$
+   - **Sekolah C** (peta simbol: $n_C = 4$, $\tau_0^2 = 500$, $\sigma^2 = 2000$, $\bar{y}_C = 510$, $\hat{\beta}_0 = 450$):
+     $$
+     \lambda_C = \frac{4 \cdot 500}{4 \cdot 500 + 2000} = \frac{2000}{4000} = 0{,}50
+     $$
+     $$
+     \hat{b}_C = 0{,}50 \times (510 - 450) = 0{,}50 \times 60 = +30
+     $$
+   - **Sekolah D** (peta simbol: $n_D = 16$, $\tau_0^2 = 500$, $\sigma^2 = 2000$, $\bar{y}_D = 510$, $\hat{\beta}_0 = 450$):
+     $$
+     \lambda_D = \frac{16 \cdot 500}{16 \cdot 500 + 2000} = \frac{8000}{10\,000} = 0{,}80
+     $$
+     $$
+     \hat{b}_D = 0{,}80 \times (510 - 450) = 0{,}80 \times 60 = +48
+     $$
+   Terlihat bahwa meskipun kedua sekolah memiliki selisih rata-rata mentah yang sama ($+60$), Sekolah C ($n_C = 4$) mengalami penarikan ke nol sebesar $50\%$ ($\hat{b}_C = +30$), sedangkan Sekolah D ($n_D = 16$) hanya ditarik sebesar $20\%$ ($\hat{b}_D = +48$).
+
+2. **Mengapa $\hat{\mathbf{b}}_i$ tetap unik ketika $n_i = 1$ dan $q = 2$ (penjelasan konkret dan matriks):**
+   Bayangkan kita memasang model *random intercept* ($b_{0i}$) dan *random slope* untuk ESCS ($b_{1i}$), tetapi pada sekolah ke-$i$ hanya ada **1 siswa** ($n_i = 1$) dengan nilai ESCS $x_{i1} = 2$ dan residual skor $e_{i1} = y_{i1} - \mathbf{x}_{i1}^\top \hat{\boldsymbol{\beta}}_{\text{GLS}} = +10$.
+   - **Masalah pada estimasi biasa tanpa penalti (sudut pandang riil dan matriks):** Kita ingin menentukan sebuah garis lurus (butuh 2 angka: intersep $b_{0i}$ dan kemiringan $b_{1i}$) hanya dari **1 titik data**. Secara aljabar, hanya ada 1 persamaan dengan 2 variabel tak diketahui, yaitu $b_{0i} + 2 b_{1i} = 10$. Ada tak hingga banyak garis yang melewati 1 titik tersebut (misalnya $b_{0i} = 10, b_{1i} = 0$ atau $b_{0i} = 0, b_{1i} = 5$ atau $b_{0i} = 20, b_{1i} = -5$). Secara matriks, $\mathbf{Z}_i = \begin{bmatrix} 1 & 2 \end{bmatrix}$ ($1 \times 2$), sehingga:
+     $$
+     \mathbf{Z}_i^\top \mathbf{Z}_i = \begin{bmatrix} 1 \\ 2 \end{bmatrix} \begin{bmatrix} 1 & 2 \end{bmatrix} = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}
+     $$
+     Determinannya adalah $(1)(4) - (2)(2) = 0$. Matriks ini singular sehingga invers $(\mathbf{Z}_i^\top \mathbf{Z}_i)^{-1}$ tidak ada.
+   - **Peran suku penalti $\sigma^2 \mathbf{D}^{-1}$ secara riil dan matriks:** Dalam LMM, kita tidak menilai sekolah ke-$i$ dari ruang kosong. Kita sudah mengetahui pola distribusi $(b_{0i}, b_{1i})$ dari ratusan sekolah lain di populasi, yang dirangkum dalam matriks ragam $\mathbf{D}$. Misalkan untuk ilustrasi sederhana $\mathbf{D}$ diagonal dengan $\sigma^2 / \tau_0^2 = 4$ dan $\sigma^2 / \tau_1^2 = 10$, maka:
+     $$
+     \mathbf{Z}_i^\top \mathbf{Z}_i + \sigma^2 \mathbf{D}^{-1} = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix} + \begin{bmatrix} 4 & 0 \\ 0 & 10 \end{bmatrix} = \begin{bmatrix} 5 & 2 \\ 2 & 14 \end{bmatrix}
+     $$
+     Penambahan bilangan positif pada diagonal utama membuat determinannya naik menjadi $(5)(14) - (2)(2) = 66 > 0$, sehingga matriksnya pasti dapat diinverskan dan menghasilkan satu pasangan $(\hat{b}_{0i}, \hat{b}_{1i})$ yang unik. Secara riil, dari tak hingga banyak garis yang melewati 1 titik siswa tersebut, penalti *ridge* memilih **satu garis paling masuk akal** yang paling dekat dengan garis rata-rata populasi ($b_{0i} = 0, b_{1i} = 0$), dengan porsi penyesuaian intersep dan *slope* mengikuti seberapa besar variasi alami keduanya di populasi ($\mathbf{D}$) dibandingkan derau individual ($\sigma^2$).
+
+<div style="page-break-before: always;"></div>
+
+## 8. Catatan Tambahan Hasil Diskusi
+
+### 8.1 Hubungan Dua Bentuk Rumus BLUP pada Bagian 3 dan Bagian 5.1
+
+Pada Bagian 3, kita memperoleh **dua penulisan berbeda dari rumus BLUP yang sama persis secara aljabar** (`demidenko-2013`, Bab 3 Bagian 3.7, Persamaan 3.51 dan Persamaan 3.52, hlm. PDF 176):
+
+1. **Bentuk matriks $n_i \times n_i$ (dari ekspektasi bersyarat normal multivariat):**
+   $$
+   \hat{\mathbf{b}}_i = \mathbf{D} \mathbf{Z}_i^\top \mathbf{V}_i^{-1} \left( \mathbf{y}_i - \mathbf{X}_i \hat{\boldsymbol{\beta}}_{\text{GLS}} \right)
+   $$
+2. **Bentuk reduksi dimensi $q \times q$ (dari identitas Woodbury dan *penalized least squares*):**
+   $$
+   \hat{\mathbf{b}}_i = \left( \mathbf{Z}_i^\top \mathbf{Z}_i + \sigma^2 \mathbf{D}^{-1} \right)^{-1} \mathbf{Z}_i^\top \left( \mathbf{y}_i - \mathbf{X}_i \hat{\boldsymbol{\beta}}_{\text{GLS}} \right)
+   $$
+
+Pada model *random intercept* ($q = 1$), Bentuk (2) langsung menyederhana menjadi rumus skalar *shrinkage* $\hat{b}_i = \frac{n_i \tau_0^2}{n_i \tau_0^2 + \sigma^2}(\bar{y}_i - \bar{\mathbf{x}}_i^\top \hat{\boldsymbol{\beta}}_{\text{GLS}})$.
+
+Alasan di Bagian 5.1 kita menghitung $\hat{b}_A$ memakai Bentuk (1) ($\mathbf{D}\mathbf{Z}_A^\top \mathbf{V}_A^{-1}\mathbf{e}_A$ dengan invers $\mathbf{V}_A^{-1}$ berukuran $2 \times 2$) lalu menghitungnya lagi memakai rumus skalar *shrinkage* (Bentuk 2) adalah untuk **membuktikan secara numerik bahwa kedua rumus tersebut setara** dan sama-sama menghasilkan $+30$. Dalam praktik komputasi perangkat lunak, Bentuk (2) lebih disukai karena hanya menginverskan matriks $q \times q$, bukan $n_i \times n_i$.
+
+### 8.2 Makna "Ragam *Random Effects* Menuju Tak Hingga ($\mathbf{D} \to \infty$)" pada Kasus Nyata
+
+Dalam data pendidikan nyata, ragam skor antarsekolah tentu tidak pernah benar-benar bernilai tak hingga. Kondisi limit $\mathbf{D} \to \infty$ (atau $\tau_0^2 \to \infty$ pada *random intercept*) adalah **kasus batas matematis** (`demidenko-2013`, Bab 2 Bagian 2.2.4, Persamaan 2.31, hlm. PDF 80–81) untuk melihat hubungan antara LMM dan pendekatan *fixed effects* (memasang *dummy* per sekolah).
+
+Secara substantif, menetapkan $\tau_0^2 \to \infty$ berarti kita menyatakan bahwa **perbedaan antarsekolah boleh sebesar apa pun tanpa batas** dan informasi dari sekolah lain sama sekali tidak relevan untuk membantu memprediksi sekolah ke-$i$. Akibat matematisnya:
+- Suku penalti *ridge* hilang karena $\sigma^2 / \tau_0^2 \to 0$.
+- Faktor *shrinkage* menjadi $\lambda_i = \frac{n_i \tau_0^2}{n_i \tau_0^2 + \sigma^2} \to 1$.
+
+Pada kasus nyata, kondisi ini setara dengan pendekatan ***no pooling*** (memasang variabel *dummy* terpisah untuk setiap sekolah): prediksi setiap sekolah bergantung $100\%$ pada rata-rata sampel siswanya sendiri tanpa sedikit pun ditarik menuju rata-rata populasi.
+
+### 8.3 Makna "Penalti *Ridge* yang Menghukum $\mathbf{b}_i$ yang Terlalu Jauh dari $0$"
+
+Ingat kembali definisi *random intercept* dalam model $y_{ij} = (\beta_0 + b_i) + \dots + \epsilon_{ij}$: nilai $b_i$ adalah **penyimpangan rata-rata sekolah ke-$i$ dari rata-rata populasi**.
+- Jika $b_i = 0$, artinya sekolah ke-$i$ persis berada di rata-rata populasi.
+- Jika $|b_i|$ sangat besar (misalnya $b_i = +200$ atau $b_i = -200$), artinya kita mengklaim sekolah tersebut sangat ekstrem jauh di atas atau jauh di bawah sekolah-sekolah lain.
+
+Pada kasus *random intercept* ($q = 1$), fungsi objektif *penalized least squares* (Bagian 3.2) untuk sekolah ke-$i$ berbentuk:
+
+$$
+L_i(b_i) = \underbrace{\frac{1}{\sigma^2} \sum_{j=1}^{n_i} \left( e_{ij} - b_i \right)^2}_{\text{biaya ketidakcocokan terhadap data sekolah } i} + \underbrace{\frac{b_i^2}{\tau_0^2}}_{\text{penalti } \textit{ridge}}
+$$
+
+dengan $e_{ij} = y_{ij} - \mathbf{x}_{ij}^\top \boldsymbol{\beta}$. Karena algoritma optimasi bertugas **meminimumkan** total $L_i(b_i)$, muncul tarik-menarik antara dua biaya:
+1. Untuk memperkecil suku pertama, $b_i$ ingin bergerak menuju rata-rata residual mentah sekolah ($\bar{e}_i$).
+2. Namun, semakin jauh $b_i$ bergeser dari $0$, semakin besar pula kuadrat $b_i^2$, sehingga suku kedua $\frac{b_i^2}{\tau_0^2}$ membengkak dan menaikkan total kerugian $L_i(b_i)$. Inilah arti kata **"menghukum"** dalam optimasi: klaim bahwa sebuah sekolah sangat ekstrem ($|b_i|$ besar) dikenakan "denda" kuadratik.
+
+Akibatnya, titik minimum $L_i(b_i)$ tidak pernah jatuh tepat di rata-rata mentah $\bar{e}_i$, melainkan tertahan lebih dekat ke $0$ ($\hat{b}_i = \lambda_i \bar{e}_i$). Model baru mengizinkan $\hat{b}_i$ menjauh dari $0$ apabila jumlah siswa $n_i$ cukup banyak sehingga penurunan pada suku pertama sanggup mengalahkan kenaikan penalti $\frac{b_i^2}{\tau_0^2}$.
