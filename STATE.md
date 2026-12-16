@@ -11,8 +11,8 @@
 | Modul | Topik | Status | Sumber utama | Catatan |
 |---|---|---|---|---|
 | 0 | Penyegaran Fondasi (OLS/GLS, Normal Multivariat, MLE) | tuntas (Subtopik 0.1 dan 0.2 selesai beserta pembahasan latihan) | `demidenko-2013` (pendamping) | Ditambahkan sesuai hasil asesmen baseline |
-| 1 | LMM, Komponen Ragam, dan BLUP | sedang berjalan (Subtopik 1.1–1.3 tuntas; materi Subtopik 1.4 sudah disusun dan menunggu diskusi/latihan) | `demidenko-2013` | Lanjut dengan `demidenko-2013`; terminologi ICC & *design effect* di 1.2 didampingi `snijders-2012` |
-| 2 | Algoritma EM pada LMM | belum dimulai | `wu-2010` + `hajjem-2011` | Mulai EM dari nol, konfirmasi sumber hulu (Wu & Zhang 2006 / Laird & Ware 1982) sebelum mulai |
+| 1 | LMM, Komponen Ragam, dan BLUP | tuntas (Subtopik 1.1–1.4 selesai beserta pembahasan latihan) | `demidenko-2013` | Selesai utuh dengan `demidenko-2013`; terminologi ICC & *design effect* di 1.2 didampingi `snijders-2012` |
+| 2 | Algoritma EM pada LMM | siap dimulai (menunggu konfirmasi sumber hulu) | `wu-2010` + `hajjem-2011` | Mulai EM dari nol; konfirmasi apakah lanjut memakai `wu-2010` + `hajjem-2011` (tersedia di `ref/`) atau cari sumber hulu (Dempster et al. 1977 / Wu & Zhang 2006) lebih dahulu |
 | 3 | CART, *Random Forest*, OOB, `sample_weight` | belum dimulai | `breiman-2001` (+ `hastie-2009`) | Bedakan kriteria regresi (MSE) vs klasifikasi (Gini), kenalkan OOB dari nol, konfirmasi sumber hulu CART (Breiman et al. 1984) sebelum mulai |
 | 4 | MERT, RE-EM *Tree*, dan MERF | belum dimulai | `hajjem-2014` (`hajjem-2011`, `sela-2012`) | Sumber primer lengkap di `ref/` |
 | 5 | *Plausible Values* dan *Rubin's Rules* | belum dimulai | sementara `huang-2024-pv` | Konfirmasi sumber hulu (Rubin 1987 / von Davier et al. 2009) sebelum mulai |
@@ -29,5 +29,5 @@
 
 ## Langkah berikutnya
 
-1. Diskusikan **Modul 1, Subtopik 1.4** (`04-perbedaan-ml-dan-reml.md`) dan selesaikan 2 soal latihan pemahaman singkat.
-2. Setelah Subtopik 1.4 tuntas, Modul 1 selesai dan kita masuk ke **Modul 2** (Algoritma EM dan Pemetaan ke LMM).
+1. Konfirmasi keputusan sumber hulu untuk **Modul 2 (Algoritma EM pada LMM)**: apakah lanjut memakai `wu-2010` + `hajjem-2011` (tersedia di `ref/`) atau mencari sumber hulu Dempster, Laird, & Rubin (1977) / Wu & Zhang (2006) lebih dahulu.
+2. Setelah dikonfirmasi, susun **Modul 2, Subtopik 2.1**: mengapa $\mathbf{b}_i$ diperlakukan sebagai data tak teramati (*incomplete data*) dan konsep dasar algoritma EM pada LMM.

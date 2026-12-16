@@ -131,10 +131,10 @@ Ini membuktikan bahwa $\mathbf{X}^\top \mathbf{V}^{-1} \mathbf{X}$ adalah matrik
 
 | Aspek | *Maximum Likelihood* (ML) | *Restricted Maximum Likelihood* (REML) |
 |---|---|---|
-| **Fungsi objektif** | $\ell_{\text{ML}}(\boldsymbol{\theta})$ dari vektor respon $\mathbf{y}$ | $\ell_{\text{REML}}(\boldsymbol{\theta}) = \ell_{\text{ML}}(\boldsymbol{\theta}) - \frac{1}{2}\ln|\mathbf{X}^\top \mathbf{V}^{-1}\mathbf{X}|$ dari residual $\hat{\mathbf{e}}$ |
+| **Fungsi objektif** | $\ell_{\text{ML}}(\boldsymbol{\theta})$ dari vektor respon $\mathbf{y}$ | $\ell_{\text{REML}}(\boldsymbol{\theta}) = \ell_{\text{ML}}(\boldsymbol{\theta}) - \frac{1}{2}\ln\lvert\mathbf{X}^\top \mathbf{V}^{-1}\mathbf{X}\rvert$ dari residual $\hat{\mathbf{e}}$ |
 | **Koreksi derajat bebas** | Tidak ada (membagi $N$) | Ada (membagi $N - p$ untuk $\hat{\sigma}^2$, mengoreksi $p$ parameter *fixed effects*) |
 | **Bias komponen ragam ($\hat{\mathbf{D}}, \hat{\sigma}^2$)** | **Bias ke bawah** pada sampel kecil atau $p$ besar | **Jauh lebih tak bias** (bahkan tepat tak bias pada data seimbang) |
-| **Perbandingan model beda *fixed effects* (LRT / AIC / BIC)** | **Boleh (wajib dipakai)** karena $\ell_{\text{ML}}$ mengukur *likelihood* dari data $\mathbf{y}$ yang sama | **Tidak boleh** karena suku $-\frac{1}{2}\ln|\mathbf{X}^\top\mathbf{V}^{-1}\mathbf{X}|$ berubah saat kolom $\mathbf{X}$ berubah sehingga dua nilai $\ell_{\text{REML}}$ tidak sebanding |
+| **Perbandingan model beda *fixed effects* (LRT / AIC / BIC)** | **Boleh (wajib dipakai)** karena $\ell_{\text{ML}}$ mengukur *likelihood* dari data $\mathbf{y}$ yang sama | **Tidak boleh** karena suku $-\frac{1}{2}\ln\lvert\mathbf{X}^\top\mathbf{V}^{-1}\mathbf{X}\rvert$ berubah saat kolom $\mathbf{X}$ berubah sehingga dua nilai $\ell_{\text{REML}}$ tidak sebanding |
 | **Perbandingan model beda *random effects* (dengan $\mathbf{X}$ sama)** | Boleh | **Boleh dan disarankan** karena komponen ragam lebih tak bias |
 | **Perilaku sampel besar ($N \to \infty$)** | **Setara secara asimtotik** dengan REML (`demidenko-2013`, Bab 3 Bagian 3.6.3, Proposition 19, hlm. PDF 174) | **Setara secara asimtotik** dengan ML saat $N \gg p$ |
 
@@ -187,3 +187,30 @@ dengan $SS_V = \sum_{i=1}^{M} (\mathbf{y}_i - \mathbf{X}_i \hat{\boldsymbol{\bet
 
 1. **(Hitung mini):** Misalkan pada sebuah studi kecil dengan $N = 30$ siswa dari $M = 5$ sekolah dan $p = 6$ parameter *fixed effects*, diperoleh jumlah kuadrat residual terbobot $SS_V = 24\,000$. Hitunglah $\hat{\sigma}_{\text{ML}}^2$ dan $\hat{\sigma}_{\text{REML}}^2$, serta berapa persen bias ke bawah ML relatif terhadap REML!
 2. **(Konseptual):** Seorang peneliti ingin menguji apakah penambahan 3 variabel level sekolah (status negeri/swasta, rasio guru-siswa, dan indeks fasilitas) ke dalam model *fixed effects* LMM meningkatkan kecocokan model secara signifikan menggunakan *Likelihood Ratio Test* (LRT). Bolehkah peneliti tersebut membandingkan nilai *log-likelihood* dari hasil estimasi **REML** kedua model? Jelaskan alasannya mengacu pada rumus $\ell_{\text{REML}}$!
+
+#### Pembahasan Latihan (Subtopik 1.4)
+
+1. **Perhitungan $\hat{\sigma}_{\text{ML}}^2$, $\hat{\sigma}_{\text{REML}}^2$, dan persentase bias ke bawah:**
+   - **Rumus simbolik umum:**
+     $$
+     \hat{\sigma}_{\text{ML}}^2 = \frac{SS_V}{N}, \qquad \hat{\sigma}_{\text{REML}}^2 = \frac{SS_V}{N - p}, \qquad \text{Bias relatif} = \frac{\hat{\sigma}_{\text{REML}}^2 - \hat{\sigma}_{\text{ML}}^2}{\hat{\sigma}_{\text{REML}}^2} \times 100\%
+     $$
+   - **Peta simbol:** $N = 30$, $p = 6$, dan $SS_V = 24\,000$.
+   - **Substitusi angka:**
+     $$
+     \hat{\sigma}_{\text{ML}}^2 = \frac{24\,000}{30} = 800
+     $$
+     $$
+     \hat{\sigma}_{\text{REML}}^2 = \frac{24\,000}{30 - 6} = \frac{24\,000}{24} = 1000
+     $$
+     $$
+     \text{Bias relatif} = \frac{1000 - 800}{1000} \times 100\% = \frac{200}{1000} \times 100\% = 20\%
+     $$
+   - **Kesimpulan:** Estimator ML menduga ragam galat sebesar $800$, yaitu **$20\%$ lebih rendah** dibandingkan estimator REML ($1000$), persis sebesar proporsi derajat bebas yang hilang ($p / N = 6 / 30 = 20\%$).
+
+2. **Bolehkah membandingkan model beda *fixed effects* dengan REML?**
+   **Tidak boleh.** Pada rumus:
+   $$
+   \ell_{\text{REML}}(\boldsymbol{\theta}) = \ell_{\text{ML}}(\boldsymbol{\theta}) - \frac{1}{2} \ln \left|\mathbf{X}^\top \mathbf{V}^{-1} \mathbf{X}\right|
+   $$
+   suku koreksi $-\frac{1}{2}\ln |\mathbf{X}^\top \mathbf{V}^{-1}\mathbf{X}|$ secara eksplisit bergantung pada matriks desain *fixed effects* $\mathbf{X}$. Saat peneliti menambahkan 3 variabel level sekolah, dimensi dan isi matriks $\mathbf{X}$ berubah sehingga vektor residual $\hat{\mathbf{e}} = \mathbf{y} - \mathbf{X}\hat{\boldsymbol{\beta}}_{\text{GLS}}$ yang menjadi basis $\ell_{\text{REML}}$ pada kedua model tidak lagi sama. Karena dievaluasi pada data residual yang berbeda, kedua nilai $\ell_{\text{REML}}$ tidak sebanding untuk *Likelihood Ratio Test* (LRT). Prosedur yang benar adalah **mengestimasi kedua model dengan ML** saat melakukan LRT/AIC/BIC untuk memilih struktur *fixed effects*, kemudian mengestimasi ulang model terpilih dengan **REML** untuk melaporkan komponen ragam ($\hat{\tau}_0^2, \hat{\sigma}^2$) dan *standard error* akhir.
