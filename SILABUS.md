@@ -33,12 +33,15 @@ skripsi. Artikel terapan hanya disinggung singkat sebagai konteks.
 
 ## Modul 2 — Algoritma EM pada *Linear Mixed Models*
 
-- **Sumber utama di `ref/`:** `wu-2010` (*Mixed Effects Models for Complex Data*)
-  didampingi `hajjem-2011` (Seksi 2.1, hlm. 2) untuk notasi EM yang langsung
-  diwarisi oleh MERT dan MERF.
-- **Catatan sumber hulu:** `hajjem-2011` dan `hajjem-2014` merujuk langsung ke
-  Wu & Zhang (2006, Sec. 2.2.5) serta Dempster, Laird, & Rubin (1977) (belum ada
-  di `ref/`; status: *konfirmasi sebelum masuk Modul 2*).
+- **Sumber utama di `ref/`:** `demidenko-2013` (Bab 2 Bagian 2.12, hlm. PDF
+  118–120) untuk penurunan matematis EM pada LMM, didampingi `hajjem-2011`
+  (Bagian 2.1, hlm. PDF 2) untuk notasi EM tak terskala yang langsung diwarisi
+  oleh MERT dan MERF, serta `wu-2010` (Bab 3 Bagian 3.4.1, hlm. PDF 121–123)
+  untuk pengantar konsep *incomplete data*.
+- **Catatan sumber hulu:** `hajjem-2011` dan `hajjem-2014` merujuk ke Wu & Zhang
+  (2006, Sec. 2.2.5) serta Dempster, Laird, & Rubin (1977) (belum ada di `ref/`;
+  keputusan pengguna: **lanjut dengan sumber tersedia di `ref/`**, `demidenko-2013`
+  sebagai sumber utama).
 - **Subtopik:**
   1. Mengapa $\mathbf{b}_i$ diperlakukan sebagai data tak teramati (*incomplete data*).
   2. Penurunan E-step: ekspektasi bersyarat $\mathbb{E}[\mathbf{b}_i \mid \mathbf{y}_i]$ dan kovarians bersyarat $\operatorname{Cov}(\mathbf{b}_i \mid \mathbf{y}_i)$.
