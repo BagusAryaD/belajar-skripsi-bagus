@@ -157,3 +157,8 @@ naskah skripsi:
   (`python "C:\Users\Bagus AD\.gemini\config\skills\md-pdf-scholar\scripts\md_to_pdf.py" <input.md> -o <output.pdf>`)
   untuk memperbarui file `.pdf`-nya, lalu **langsung lakukan `git commit` dan
   `git push`** mencakup file `.md`, `.pdf`, dan pembaruan `STATE.md`.
+- **Format judul utama (H1) untuk header PDF:** setiap file catatan
+  `materi/0N-<nama-modul>/0M-<nama-subtopik>.md` wajib memakai judul H1
+  berformat `# Modul N.M: <Judul Subtopik>` (misalnya `# Modul 2.2: Penurunan
+  E-Step pada Algoritma EM untuk LMM`) agar *eyebrow* dan header kiri pada PDF
+  otomatis menampilkan `Modul N.M` secara terstandarisasi.
