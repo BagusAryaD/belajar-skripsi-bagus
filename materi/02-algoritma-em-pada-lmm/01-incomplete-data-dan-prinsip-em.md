@@ -206,3 +206,55 @@ Kerangka *incomplete data* pada algoritma EM inilah yang menjadi **jembatan utam
 2. **(Konseptual & Hitung Mini):** Misalkan pada sebuah iterasi EM untuk model *random intercept* dengan $M = 2$ sekolah, diperoleh prediksi BLUP $\hat{b}_1 = +10$ dan $\hat{b}_2 = -10$, serta ragam bersyarat $\operatorname{Var}(b_1 \mid \mathbf{y}_1) = \operatorname{Var}(b_2 \mid \mathbf{y}_2) = 50$. Hitunglah:
    - Dugaan naif $\hat{\tau}^2_{0,\text{naif}} = \frac{1}{M}\sum_{i=1}^{M} \hat{b}_i^2$.
    - Dugaan EM yang benar $\hat{\tau}^2_{0,\text{EM}} = \frac{1}{M}\sum_{i=1}^{M} \mathbb{E}[b_i^2 \mid \mathbf{y}_i]$ dengan memakai identitas $\mathbb{E}[b_i^2 \mid \mathbf{y}_i] = \hat{b}_i^2 + \operatorname{Var}(b_i \mid \mathbf{y}_i)$.
+
+#### Pembahasan Latihan (Subtopik 2.1)
+
+1. **Mengapa $\mathbf{V}_i$ menghilang dan berganti menjadi $\sigma^2 \mathbf{I}_{n_i}$ pada $\ell_{\text{com}}$:**
+   Pada *observed-data log-likelihood* $\ell_{\text{obs}}$, kita memodelkan distribusi **marginal** $\mathbf{y}_i$ ketika $\mathbf{b}_i$ belum diketahui. Karena seluruh siswa di sekolah ke-$i$ berbagi faktor sekolah $\mathbf{b}_i$ yang sama dan masih acak, skor mereka saling berkorelasi sehingga matriks kovariansnya berbentuk $\mathbf{V}_i = \mathbf{Z}_i\mathbf{D}\mathbf{Z}_i^\top + \sigma^2 \mathbf{I}_{n_i}$ (tidak diagonal). Sebaliknya, pada *complete-data log-likelihood* $\ell_{\text{com}}$, kita memfaktorisasi kepadatan bersama menjadi $f(\mathbf{y}_i \mid \mathbf{b}_i) \, f(\mathbf{b}_i)$. Ketika **bersyarat $\mathbf{b}_i$ diketahui** (diperlakukan konstan), sumber korelasi antar siswa di dalam sekolah sudah dikeluarkan dari komponen acak. Sesuai asumsi **independensi bersyarat** pada Subtopik 1.1 (`demidenko-2013`, Bab 2 Bagian 2.2.1, hlm. PDF 75–77), sisa keacakan hanyalah galat individual $\boldsymbol{\epsilon}_i \sim \mathcal{N}_{n_i}(\mathbf{0}, \sigma^2 \mathbf{I}_{n_i})$ yang saling independen, sehingga kovarians bersyaratnya menjadi matriks diagonal sederhana $\sigma^2 \mathbf{I}_{n_i}$.
+
+2. **Perhitungan dugaan naif $\hat{\tau}^2_{0,\text{naif}}$ vs dugaan EM yang benar $\hat{\tau}^2_{0,\text{EM}}$:**
+   - **Rumus simbolik umum:**
+     $$
+     \hat{\tau}^2_{0,\text{naif}} = \frac{1}{M}\sum_{i=1}^{M} \hat{b}_i^2, \qquad
+     \hat{\tau}^2_{0,\text{EM}} = \frac{1}{M}\sum_{i=1}^{M} \left[\hat{b}_i^2 + \operatorname{Var}(b_i \mid \mathbf{y}_i)\right]
+     $$
+   - **Peta simbol:** $M = 2$, $\hat{b}_1 = +10$, $\hat{b}_2 = -10$, $\operatorname{Var}(b_1 \mid \mathbf{y}_1) = 50$, dan $\operatorname{Var}(b_2 \mid \mathbf{y}_2) = 50$.
+   - **Substitusi angka:**
+     $$
+     \hat{\tau}^2_{0,\text{naif}} = \frac{10^2 + (-10)^2}{2} = \frac{100 + 100}{2} = 100
+     $$
+     $$
+     \hat{\tau}^2_{0,\text{EM}} = \frac{(10^2 + 50) + ((-10)^2 + 50)}{2} = \frac{150 + 150}{2} = 150
+     $$
+   - **Kesimpulan:** Dugaan naif ($100$) terlalu rendah karena mengabaikan ketidakpastian prediksi $\hat{b}_i$ (yang menyusut akibat *shrinkage*). Penambahan $\operatorname{Var}(b_i \mid \mathbf{y}_i) = 50$ pada E-step memulihkan ragam antar sekolah yang hilang menjadi $150$.
+
+<div style="page-break-before: always;"></div>
+
+#### Catatan Tambahan Hasil Diskusi (Subtopik 2.1)
+
+1. **Penurunan $\hat{\sigma}^2_{\text{com}}$ dan $\hat{\tau}^2_{0,\text{com}}$ dari $\ell_{\text{com}}$ Andaikan $\mathbf{b}_i$ Diketahui:**
+   Untuk kasus *random intercept* ($q = 1$, $\mathbf{D} = \tau_0^2$), tulis ulang *complete-data log-likelihood* dari Bagian 3 dengan mendefinisikan jumlah kuadrat galat $S_\epsilon = \sum_{i=1}^{M} \|\mathbf{y}_i - \mathbf{X}_i\boldsymbol{\beta} - \mathbf{Z}_i b_i\|^2$ dan jumlah kuadrat *random effects* $S_b = \sum_{i=1}^{M} b_i^2$:
+   $$
+   \ell_{\text{com}}(\boldsymbol{\beta}, \sigma^2, \tau_0^2; \mathbf{y}, \mathbf{b}) = C - \frac{N}{2}\ln\sigma^2 - \frac{S_\epsilon}{2\sigma^2} - \frac{M}{2}\ln\tau_0^2 - \frac{S_b}{2\tau_0^2}
+   $$
+   - **Menurunkan $\hat{\sigma}^2_{\text{com}}$:** ambil turunan parsial $\ell_{\text{com}}$ terhadap skalar $\sigma^2$ (suku $C$, $-\frac{M}{2}\ln\tau_0^2$, dan $-\frac{S_b}{2\tau_0^2}$ tidak mengandung $\sigma^2$ sehingga turunannya $0$):
+     $$
+     \frac{\partial \ell_{\text{com}}}{\partial \sigma^2} = -\frac{N}{2} \cdot \frac{1}{\sigma^2} - \frac{S_\epsilon}{2} \cdot \left(-\frac{1}{(\sigma^2)^2}\right) = -\frac{N}{2\sigma^2} + \frac{S_\epsilon}{2(\sigma^2)^2}
+     $$
+     - *Sifat turunan logaritma dan pangkat*: $\frac{d(\ln u)}{du} = \frac{1}{u}$ dan $\frac{d(u^{-1})}{du} = -u^{-2}$ dengan $u = \sigma^2$.
+
+     Samakan turunan dengan nol lalu kalikan kedua ruas dengan $2(\sigma^2)^2$ (karena $\sigma^2 > 0$):
+     $$
+     -\frac{N}{2\sigma^2} + \frac{S_\epsilon}{2(\sigma^2)^2} = 0 \implies \frac{S_\epsilon}{2(\sigma^2)^2} = \frac{N}{2\sigma^2} \implies S_\epsilon = N \sigma^2 \implies \hat{\sigma}^2_{\text{com}} = \frac{S_\epsilon}{N} = \frac{1}{N}\sum_{i=1}^{M} \|\mathbf{y}_i - \mathbf{X}_i\boldsymbol{\beta} - \mathbf{Z}_i b_i\|^2
+     $$
+   - **Menurunkan $\hat{\tau}^2_{0,\text{com}}$:** ambil turunan parsial $\ell_{\text{com}}$ terhadap skalar $\tau_0^2$ (suku yang hanya mengandung $\sigma^2$ turunannya $0$):
+     $$
+     \frac{\partial \ell_{\text{com}}}{\partial \tau_0^2} = -\frac{M}{2} \cdot \frac{1}{\tau_0^2} - \frac{S_b}{2} \cdot \left(-\frac{1}{(\tau_0^2)^2}\right) = -\frac{M}{2\tau_0^2} + \frac{S_b}{2(\tau_0^2)^2}
+     $$
+     - *Sifat turunan logaritma dan pangkat*: $\frac{d(\ln u)}{du} = \frac{1}{u}$ dan $\frac{d(u^{-1})}{du} = -u^{-2}$ dengan $u = \tau_0^2$.
+
+     Samakan turunan dengan nol lalu kalikan kedua ruas dengan $2(\tau_0^2)^2$:
+     $$
+     -\frac{M}{2\tau_0^2} + \frac{S_b}{2(\tau_0^2)^2} = 0 \implies \frac{S_b}{2(\tau_0^2)^2} = \frac{M}{2\tau_0^2} \implies S_b = M \tau_0^2 \implies \hat{\tau}^2_{0,\text{com}} = \frac{S_b}{M} = \frac{1}{M}\sum_{i=1}^{M} b_i^2
+     $$
+   - **Perumuman ke matriks $\mathbf{D} \in \mathbb{R}^{q \times q}$:** untuk $q \ge 1$, bagian kedua $\ell_{\text{com}}$ ditulis $-\frac{M}{2}\ln|\mathbf{D}| - \frac{1}{2}\operatorname{tr}\left(\mathbf{D}^{-1}\sum_{i=1}^{M}\mathbf{b}_i\mathbf{b}_i^\top\right)$ memakai sifat $\mathbf{b}_i^\top \mathbf{D}^{-1}\mathbf{b}_i = \operatorname{tr}(\mathbf{D}^{-1}\mathbf{b}_i\mathbf{b}_i^\top)$. Menggunakan turunan matriks $\frac{\partial \ln|\mathbf{D}|}{\partial \mathbf{D}^{-1}} = -\mathbf{D}$ dan $\frac{\partial \operatorname{tr}(\mathbf{D}^{-1}\mathbf{A})}{\partial \mathbf{D}^{-1}} = \mathbf{A}$, menyamakan $\frac{\partial \ell_{\text{com}}}{\partial \mathbf{D}^{-1}} = \mathbf{0}$ menghasilkan $\frac{M}{2}\mathbf{D} - \frac{1}{2}\sum_{i=1}^{M}\mathbf{b}_i\mathbf{b}_i^\top = \mathbf{0}$, sehingga diperoleh $\hat{\mathbf{D}}_{\text{com}} = \frac{1}{M}\sum_{i=1}^{M}\mathbf{b}_i\mathbf{b}_i^\top$.
