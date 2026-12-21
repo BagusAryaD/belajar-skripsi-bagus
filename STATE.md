@@ -12,7 +12,7 @@
 |---|---|---|---|---|
 | 0 | Penyegaran Fondasi (OLS/GLS, Normal Multivariat, MLE) | tuntas (Subtopik 0.1 dan 0.2 selesai beserta pembahasan latihan) | `demidenko-2013` (pendamping) | Ditambahkan sesuai hasil asesmen baseline |
 | 1 | LMM, Komponen Ragam, dan BLUP | tuntas (Subtopik 1.1–1.4 selesai beserta pembahasan latihan) | `demidenko-2013` | Selesai utuh dengan `demidenko-2013`; terminologi ICC & *design effect* di 1.2 didampingi `snijders-2012` |
-| 2 | Algoritma EM pada LMM | sedang berjalan (Subtopik 2.1 tuntas; materi Subtopik 2.2 sudah disusun dan menunggu diskusi/latihan) | `demidenko-2013` (+ `hajjem-2011`, `wu-2010`) | Keputusan sumber hulu: lanjut memakai `demidenko-2013` (Bab 2 Bagian 2.12) sebagai sumber utama, didampingi `hajjem-2011` dan `wu-2010` |
+| 2 | Algoritma EM pada LMM | sedang berjalan (Subtopik 2.1 dan 2.2 tuntas beserta pembahasan latihan; bersiap menyusun Subtopik 2.3) | `demidenko-2013` (+ `hajjem-2011`, `wu-2010`) | Keputusan sumber hulu: lanjut memakai `demidenko-2013` (Bab 2 Bagian 2.12) sebagai sumber utama, didampingi `hajjem-2011` dan `wu-2010` |
 | 3 | CART, *Random Forest*, OOB, `sample_weight` | belum dimulai | `breiman-2001` (+ `hastie-2009`) | Bedakan kriteria regresi (MSE) vs klasifikasi (Gini), kenalkan OOB dari nol, konfirmasi sumber hulu CART (Breiman et al. 1984) sebelum mulai |
 | 4 | MERT, RE-EM *Tree*, dan MERF | belum dimulai | `hajjem-2014` (`hajjem-2011`, `sela-2012`) | Sumber primer lengkap di `ref/` |
 | 5 | *Plausible Values* dan *Rubin's Rules* | belum dimulai | sementara `huang-2024-pv` | Konfirmasi sumber hulu (Rubin 1987 / von Davier et al. 2009) sebelum mulai |
@@ -29,5 +29,5 @@
 
 ## Langkah berikutnya
 
-1. Diskusikan **Modul 2, Subtopik 2.2** (`02-penurunan-e-step.md`) dan selesaikan 2 soal latihan pemahaman singkat.
-2. Setelah Subtopik 2.2 tuntas, lanjut ke **Subtopik 2.3** (penurunan M-step dan arti suku koreksi *trace* pada $\hat{\sigma}^2_{(r)}$ dan $\hat{\mathbf{D}}_{(r)}$).
+1. Konfirmasi rencana dan susun **Modul 2, Subtopik 2.3** (`03-penurunan-m-step.md`): penurunan M-step ($\hat{\sigma}^2_{(r)}$ dan $\hat{\mathbf{D}}_{(r)}$), arti suku koreksi *trace*, dan bukti $\hat{\mathbf{D}}_{(r)}$ selalu definit positif.
+2. Setelah Subtopik 2.3 tuntas, lanjut ke **Subtopik 2.4** (kriteria konvergensi *log-likelihood* dan *generalized log-likelihood* / GLL) untuk menuntaskan Modul 2.

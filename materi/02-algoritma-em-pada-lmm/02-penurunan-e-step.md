@@ -215,7 +215,7 @@ Kita gunakan kembali data **Sekolah A** dari Subtopik 1.3 ($n_A = 2$ siswa, $q =
 ### 5. Koneksi ke Skripsi
 
 1. **Kesamaan langsung dengan `hajjem-2011`, `hajjem-2014`, dan `merf.py`:** Kedua hasil E-step di atas ($\hat{\mathbf{b}}_i\hat{\mathbf{b}}_i^\top + \boldsymbol{\Omega}_i$ dan $\hat{\boldsymbol{\epsilon}}_i^\top \hat{\boldsymbol{\epsilon}}_i + \sigma^2[n_i - \sigma^2 \operatorname{tr}(\mathbf{V}_i^{-1})]$) adalah persis isi suku penjumlahan pada Step 2 algoritma MERF (`hajjem-2014`, Bagian 2, hlm. PDF 4).
-2. **Catatan kritis tentang salah cetak di `hajjem-2011`:** pada `hajjem-2011` (Bagian 2.1, Step 2, hlm. PDF 2), tertulis $\operatorname{trace}(\hat{\mathbf{V}}_{i(r-1)})$ tanpa tanda invers pangkat $-1$. Dari penurunan aljabar di Bagian 3.3 dan verifikasi numerik di Bagian 4, jelas bahwa yang benar secara matematis adalah **$\operatorname{tr}(\hat{\mathbf{V}}_{i(r-1)}^{-1})$** (dan ini juga yang diimplementasikan dengan benar pada `hajjem-2014` serta `merf.py`).
+2. **Catatan kritis tentang salah cetak di `hajjem-2011` dan `hajjem-2014`:** pada `hajjem-2011` (Bagian 2.1, Step 2, hlm. PDF 2) dan `hajjem-2014` (Bagian 2, Step 2, hlm. PDF 4), tertulis $\operatorname{trace}(\hat{\mathbf{V}}_{i(r-1)})$ tanpa tanda invers pangkat $-1$. Dari penurunan aljabar di Bagian 3.3 dan verifikasi numerik di Bagian 4, jelas bahwa yang benar secara matematis adalah **$\operatorname{tr}(\hat{\mathbf{V}}_{i(r-1)}^{-1})$**.
 
 ---
 
@@ -225,3 +225,30 @@ Kita gunakan kembali data **Sekolah A** dari Subtopik 1.3 ($n_A = 2$ siswa, $q =
    - Ragam bersyarat $\Omega_E = \operatorname{Var}(b_E \mid \mathbf{y}_E)$ menggunakan rumus skalar $\frac{\sigma^2 \tau_0^2}{n_E \tau_0^2 + \sigma^2}$.
    - Ekspektasi kuadrat $\mathbb{E}[b_E^2 \mid \mathbf{y}_E]$ dan suku koreksi *trace* $\operatorname{tr}(\mathbf{Z}_E \Omega_E \mathbf{Z}_E^\top) = n_E \Omega_E$.
 2. **(Konseptual):** Perhatikan rumus $\operatorname{Var}(b_i \mid \mathbf{y}_i) = (1 - \lambda_i)\tau_0^2$. Apa yang terjadi pada besarnya suku koreksi $\operatorname{Var}(b_i \mid \mathbf{y}_i)$ jika jumlah siswa $n_i$ pada sebuah sekolah sangat besar ($n_i \to \infty$)? Jelaskan maknanya secara intuitif!
+
+#### Pembahasan Latihan (Subtopik 2.2)
+
+1. **Perhitungan ragam bersyarat $\Omega_E$, $\mathbb{E}[b_E^2 \mid \mathbf{y}_E]$, dan suku koreksi *trace*:**
+   - **Peta simbol:** $n_E = 4$, $\tau_0^2 = 500$, $\sigma^2 = 2000$, dan $\hat{b}_E = +20$.
+   - **Ragam bersyarat $\Omega_E$:**
+     - Rumus simbolik: $\Omega_E = \operatorname{Var}(b_E \mid \mathbf{y}_E) = \frac{\sigma^2 \tau_0^2}{n_E \tau_0^2 + \sigma^2}$.
+     - Substitusi angka:
+       $$
+       \Omega_E = \frac{2000 \cdot 500}{4 \cdot 500 + 2000} = \frac{1\,000\,000}{2000 + 2000} = \frac{1\,000\,000}{4000} = 250
+       $$
+     *(Verifikasi cepat: $\lambda_E = \frac{4 \cdot 500}{4000} = 0{,}50$, sehingga $(1 - \lambda_E)\tau_0^2 = (1 - 0{,}50)(500) = 250$.)*
+   - **Ekspektasi kuadrat $\mathbb{E}[b_E^2 \mid \mathbf{y}_E]$:**
+     - Rumus simbolik: $\mathbb{E}[b_E^2 \mid \mathbf{y}_E] = \hat{b}_E^2 + \Omega_E$.
+     - Substitusi angka:
+       $$
+       \mathbb{E}[b_E^2 \mid \mathbf{y}_E] = 20^2 + 250 = 400 + 250 = 650
+       $$
+   - **Suku koreksi *trace* $\operatorname{tr}(\mathbf{Z}_E \Omega_E \mathbf{Z}_E^\top)$:**
+     - Rumus simbolik: $\operatorname{tr}(\mathbf{Z}_E \Omega_E \mathbf{Z}_E^\top) = n_E \Omega_E$.
+     - Substitusi angka:
+       $$
+       \operatorname{tr}\!\left(\mathbf{Z}_E \Omega_E \mathbf{Z}_E^\top\right) = 4 \cdot 250 = 1000
+       $$
+
+2. **Perilaku $\operatorname{Var}(b_i \mid \mathbf{y}_i)$ saat $n_i \to \infty$:**
+   Ketika jumlah siswa di sekolah ke-$i$ membesar ($n_i \to \infty$), faktor *shrinkage* $\lambda_i = \frac{n_i \tau_0^2}{n_i \tau_0^2 + \sigma^2} = \frac{\tau_0^2}{\tau_0^2 + \sigma^2/n_i} \to 1$. Akibatnya, ragam bersyarat $\operatorname{Var}(b_i \mid \mathbf{y}_i) = (1 - \lambda_i)\tau_0^2 \to 0$. Secara intuitif, semakin banyak siswa yang diamati di sekolah ke-$i$, semakin besar informasi yang tersedia untuk menduga efek sekolah $b_i$, sehingga ketidakpastian tersisa atas $b_i$ mengecil menuju nol dan prediksi BLUP $\hat{b}_i$ semakin mendekati nilai sejatinya $b_i$.
