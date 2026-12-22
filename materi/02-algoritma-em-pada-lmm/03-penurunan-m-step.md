@@ -263,6 +263,8 @@ Kita lanjutkan **Sekolah A** dari Subtopik 2.2 dan tambahkan **Sekolah B** denga
 1. **(Analitis / Bukti singkat):** Andaikan pada inisialisasi Step 0 seseorang keliru menetapkan $\hat{\mathbf{D}}_{(0)} = \mathbf{0}_{q \times q}$ (bukan $\mathbf{I}_q$). Tunjukkan dengan memakai rumus Step 1 ($\hat{\mathbf{b}}_{i(1)}$) dan Step 2 ($\hat{\mathbf{D}}_{(1)}$) mengapa algoritma EM akan langsung terjebak di $\hat{\mathbf{D}}_{(r)} = \mathbf{0}$ selamanya untuk semua $r \ge 1$!
 2. **(Konseptual / Desain model):** Pada model *random intercept* ($q = 1$), kita baru saja melihat bahwa suku koreksi *trace* untuk sekolah ke-$i$ bernilai $\lambda_i\sigma^2$. Misalkan kita membandingkan dua dataset PISA dengan jumlah total siswa sama ($N = 1000$): Dataset 1 terdiri dari $M = 20$ sekolah besar ($n_i = 50$), sedangkan Dataset 2 terdiri dari $M = 200$ sekolah kecil ($n_i = 5$). Dengan nilai $\tau_0^2$ dan $\sigma^2$ yang sama, pada dataset manakah **total proporsi koreksi *trace* terhadap $\hat{\sigma}^2$** (yakni $\frac{1}{N}\sum_{i=1}^{M}\lambda_i\sigma^2$) jauh lebih besar, dan apa makna statistiknya?
 
+<div style="page-break-before: always;"></div>
+
 #### Pembahasan Latihan (Subtopik 2.3)
 
 1. **Mengapa inisialisasi $\hat{\mathbf{D}}_{(0)} = \mathbf{0}_{q \times q}$ membuat EM terjebak di nol selamanya:**
