@@ -262,3 +262,28 @@ Kita lanjutkan **Sekolah A** dari Subtopik 2.2 dan tambahkan **Sekolah B** denga
 
 1. **(Analitis / Bukti singkat):** Andaikan pada inisialisasi Step 0 seseorang keliru menetapkan $\hat{\mathbf{D}}_{(0)} = \mathbf{0}_{q \times q}$ (bukan $\mathbf{I}_q$). Tunjukkan dengan memakai rumus Step 1 ($\hat{\mathbf{b}}_{i(1)}$) dan Step 2 ($\hat{\mathbf{D}}_{(1)}$) mengapa algoritma EM akan langsung terjebak di $\hat{\mathbf{D}}_{(r)} = \mathbf{0}$ selamanya untuk semua $r \ge 1$!
 2. **(Konseptual / Desain model):** Pada model *random intercept* ($q = 1$), kita baru saja melihat bahwa suku koreksi *trace* untuk sekolah ke-$i$ bernilai $\lambda_i\sigma^2$. Misalkan kita membandingkan dua dataset PISA dengan jumlah total siswa sama ($N = 1000$): Dataset 1 terdiri dari $M = 20$ sekolah besar ($n_i = 50$), sedangkan Dataset 2 terdiri dari $M = 200$ sekolah kecil ($n_i = 5$). Dengan nilai $\tau_0^2$ dan $\sigma^2$ yang sama, pada dataset manakah **total proporsi koreksi *trace* terhadap $\hat{\sigma}^2$** (yakni $\frac{1}{N}\sum_{i=1}^{M}\lambda_i\sigma^2$) jauh lebih besar, dan apa makna statistiknya?
+
+#### Pembahasan Latihan (Subtopik 2.3)
+
+1. **Mengapa inisialisasi $\hat{\mathbf{D}}_{(0)} = \mathbf{0}_{q \times q}$ membuat EM terjebak di nol selamanya:**
+   Misalkan pada Step 0 ditetapkan $\hat{\mathbf{D}}_{(0)} = \mathbf{0}_{q \times q}$ dan $\hat{\sigma}^2_{(0)} > 0$.
+   - **Pada Step 1 ($r = 1$):** Matriks kovarians marginal menjadi $\hat{\mathbf{V}}_{i(0)} = \mathbf{Z}_i\mathbf{0}\mathbf{Z}_i^\top + \hat{\sigma}^2_{(0)}\mathbf{I}_{n_i} = \hat{\sigma}^2_{(0)}\mathbf{I}_{n_i}$, lalu prediksi BLUP setiap sekolah menjadi:
+     $$
+     \hat{\mathbf{b}}_{i(1)} = \hat{\mathbf{D}}_{(0)}\mathbf{Z}_i^\top \hat{\mathbf{V}}_{i(0)}^{-1}\left(\mathbf{y}_i - \mathbf{X}_i\hat{\boldsymbol{\beta}}_{(1)}\right) = \mathbf{0}\cdot\mathbf{Z}_i^\top \hat{\mathbf{V}}_{i(0)}^{-1}\left(\mathbf{y}_i - \mathbf{X}_i\hat{\boldsymbol{\beta}}_{(1)}\right) = \mathbf{0}_{q \times 1}
+     $$
+   - **Pada Step 2 ($r = 1$):** Kovarians bersyarat menjadi $\boldsymbol{\Omega}_{i(0)} = \hat{\mathbf{D}}_{(0)} - \hat{\mathbf{D}}_{(0)}\mathbf{Z}_i^\top \hat{\mathbf{V}}_{i(0)}^{-1}\mathbf{Z}_i\hat{\mathbf{D}}_{(0)} = \mathbf{0} - \mathbf{0} = \mathbf{0}_{q \times q}$. Maka pembaruan $\hat{\mathbf{D}}_{(1)}$ adalah:
+     $$
+     \hat{\mathbf{D}}_{(1)} = \frac{1}{M}\sum_{i=1}^{M}\left(\hat{\mathbf{b}}_{i(1)}\hat{\mathbf{b}}_{i(1)}^\top + \boldsymbol{\Omega}_{i(0)}\right) = \frac{1}{M}\sum_{i=1}^{M}\left(\mathbf{0} + \mathbf{0}\right) = \mathbf{0}_{q \times q}
+     $$
+   - **Kesimpulan induksi:** Karena $\hat{\mathbf{D}}_{(1)} = \mathbf{0}_{q \times q}$, kondisi awal iterasi $r = 2$ persis sama dengan $r = 1$, sehingga $\hat{\mathbf{D}}_{(r)} = \mathbf{0}_{q \times q}$ dan $\hat{\mathbf{b}}_{i(r)} = \mathbf{0}$ untuk semua $r \ge 1$. Titik $\mathbf{D} = \mathbf{0}$ adalah titik tetap (*fixed point*) batas yang menjebak algoritma EM (`demidenko-2013`, Bab 2 Bagian 2.12, hlm. PDF 119). Oleh karena itu, inisialisasi wajib definit positif (seperti $\hat{\mathbf{D}}_{(0)} = \mathbf{I}_q$).
+
+2. **Perbandingan total koreksi *trace* pada Dataset 1 ($M = 20, n = 50$) vs Dataset 2 ($M = 200, n = 5$):**
+   Karena seluruh sekolah berukuran sama ($n_i = n = N/M$), maka $\lambda_i = \lambda = \frac{n\tau_0^2}{n\tau_0^2 + \sigma^2}$ bernilai sama untuk setiap sekolah. Total kontribusi koreksi *trace* pada $\hat{\sigma}^2$ dapat disederhanakan secara simbolik:
+   $$
+   \frac{1}{N}\sum_{i=1}^{M}\lambda_i\sigma^2 = \frac{M\lambda}{N}\sigma^2 = \frac{\lambda}{n}\sigma^2 = \frac{1}{n}\cdot\frac{n\tau_0^2}{n\tau_0^2 + \sigma^2}\,\sigma^2 = \frac{\tau_0^2\sigma^2}{n\tau_0^2 + \sigma^2} = \frac{\sigma^2}{n + \sigma^2/\tau_0^2}
+   $$
+   Karena penyebut $n + \sigma^2/\tau_0^2$ membesar seiring bertambahnya $n$, nilai koreksi *trace* **jauh lebih besar pada Dataset 2 ($M = 200$ sekolah kecil, $n = 5$)** dibandingkan Dataset 1 ($M = 20$ sekolah besar, $n = 50$).
+   - **Verifikasi numerik singkat** (misalkan $\tau_0^2 = 500$ dan $\sigma^2 = 1500$, sehingga $\sigma^2/\tau_0^2 = 3$):
+     - Dataset 1 ($n = 50$): $\frac{1500}{50 + 3} = \frac{1500}{53} \approx 28{,}30$ (sekitar $1{,}89\%$ dari $\sigma^2$).
+     - Dataset 2 ($n = 5$): $\frac{1500}{5 + 3} = \frac{1500}{8} = 187{,}50$ (tepat $12{,}5\%$ dari $\sigma^2$, lebih dari enam kali lipat lebih besar).
+   - **Makna statistik:** Untuk total $N = 1000$ siswa yang sama, Dataset 2 harus menduga jauh lebih banyak efek acak sekolah ($200$ intersep sekolah vs hanya $20$ intersep sekolah). Semakin banyak efek sekolah yang diduga per total pengamatan, semakin besar bagian variasi galat yang "terserap" ke dalam prediksi $\hat{b}_i$ (sehingga residual terduga $\hat{\boldsymbol{\epsilon}}_i$ menyusut lebih tajam), dan koreksi *trace* harus mengompensasi lebih banyak agar dugaan $\hat{\sigma}^2$ tetap tidak bias ke bawah.
