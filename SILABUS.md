@@ -57,7 +57,8 @@ skripsi. Artikel terapan hanya disinggung singkat sebagai konteks.
   untuk bagian CART.
 - **Catatan sumber hulu:** untuk RF sudah sumber primer asli (`breiman-2001`).
   Untuk CART, buku aslinya adalah Breiman et al. (1984) (belum ada di `ref/`;
-  status: *konfirmasi sebelum masuk Modul 3*).
+  keputusan pengguna: **lanjut dengan sumber tersedia di `ref/`**, memakai
+  `hastie-2009` untuk CART regresi dan `breiman-2001` untuk RF).
 - **Subtopik:**
   1. Pemisahan rekursif pada CART (kriteria penurunan MSE/*impurity*) dan alasan
      pohon tunggal tidak stabil.
