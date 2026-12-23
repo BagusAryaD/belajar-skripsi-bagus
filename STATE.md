@@ -10,9 +10,9 @@
 
 | Modul | Topik | Status | Sumber utama | Catatan |
 |---|---|---|---|---|
-| 0 | Penyegaran Fondasi (OLS/GLS, Normal Multivariat, MLE) | tuntas (Subtopik 0.1 dan 0.2 selesai beserta pembahasan latihan) | `demidenko-2013` (pendamping) | Ditambahkan sesuai hasil asesmen baseline |
-| 1 | LMM, Komponen Ragam, dan BLUP | tuntas (Subtopik 1.1–1.4 selesai beserta pembahasan latihan) | `demidenko-2013` | Selesai utuh dengan `demidenko-2013`; terminologi ICC & *design effect* di 1.2 didampingi `snijders-2012` |
-| 2 | Algoritma EM pada LMM | tuntas (Subtopik 2.1–2.4 selesai beserta pembahasan latihan) | `demidenko-2013` (+ `hajjem-2011`, `wu-2010`) | Selesai utuh dengan `demidenko-2013` (Bab 2 Bagian 2.12 & 2.15.5), didampingi `hajjem-2011`, `hajjem-2014`, dan `wu-2010` |
+| 0 | Penyegaran Fondasi (OLS/GLS, Normal Multivariat, MLE) | tuntas (Subtopik 0.1–0.2 + rangkuman `99-rangkuman-modul-0`) | `demidenko-2013` (pendamping) | Ditambahkan sesuai hasil asesmen baseline |
+| 1 | LMM, Komponen Ragam, dan BLUP | tuntas (Subtopik 1.1–1.4 + rangkuman `99-rangkuman-modul-1`) | `demidenko-2013` | Selesai utuh dengan `demidenko-2013`; terminologi ICC & *design effect* di 1.2 didampingi `snijders-2012` |
+| 2 | Algoritma EM pada LMM | tuntas (Subtopik 2.1–2.4 + rangkuman `99-rangkuman-modul-2`) | `demidenko-2013` (+ `hajjem-2011`, `wu-2010`) | Selesai utuh dengan `demidenko-2013` (Bab 2 Bagian 2.12 & 2.15.5), didampingi `hajjem-2011`, `hajjem-2014`, dan `wu-2010` |
 | 3 | CART, *Random Forest*, OOB, `sample_weight` | belum dimulai | `breiman-2001` (+ `hastie-2009`) | Bedakan kriteria regresi (MSE) vs klasifikasi (Gini), kenalkan OOB dari nol, konfirmasi sumber hulu CART (Breiman et al. 1984) sebelum mulai |
 | 4 | MERT, RE-EM *Tree*, dan MERF | belum dimulai | `hajjem-2014` (`hajjem-2011`, `sela-2012`) | Sumber primer lengkap di `ref/` |
 | 5 | *Plausible Values* dan *Rubin's Rules* | belum dimulai | sementara `huang-2024-pv` | Konfirmasi sumber hulu (Rubin 1987 / von Davier et al. 2009) sebelum mulai |
@@ -29,5 +29,5 @@
 
 ## Langkah berikutnya
 
-1. Sepakati format dan isi **rangkuman *key takeaways* per modul** (untuk Modul 0, Modul 1, dan Modul 2 yang sudah tuntas, lalu dijadikan standar untuk Modul 3–6).
-2. Sebelum masuk **Modul 3** (CART, *Random Forest*, OOB, `sample_weight`), konfirmasi keputusan sumber hulu CART (Breiman et al. 1984 vs lanjut memakai `hastie-2009` + `breiman-2001`).
+1. Sebelum masuk **Modul 3** (CART, *Random Forest*, OOB, `sample_weight`), konfirmasi keputusan sumber hulu CART (Breiman et al. 1984 vs lanjut memakai `hastie-2009` + `breiman-2001`).
+2. Setelah dikonfirmasi, susun **Modul 3, Subtopik 3.1** (pemisahan rekursif pada CART regresi dan alasan pohon tunggal tidak stabil).

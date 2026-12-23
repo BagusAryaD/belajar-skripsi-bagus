@@ -162,3 +162,12 @@ naskah skripsi:
   berformat `# Modul N.M: <Judul Subtopik>` (misalnya `# Modul 2.2: Penurunan
   E-Step pada Algoritma EM untuk LMM`) agar *eyebrow* dan header kiri pada PDF
   otomatis menampilkan `Modul N.M` secara terstandarisasi.
+- **Rangkuman *key takeaways* per modul (otomatis setiap modul tuntas):**
+  setiap kali seluruh subtopik pada satu modul selesai beserta pembahasan
+  latihannya, buat 1 file rangkuman padat di akhir folder modul tersebut dengan
+  nama `materi/0N-<nama-modul>/99-rangkuman-modul-N.md` (target 2 sampai 3
+  halaman PDF, H1 `# Modul N: Rangkuman Key Takeaways`), memuat 5 blok standar:
+  (1) Benang Merah Modul, (2) Tabel Rumus Inti Siap Kutip (dengan dimensi dan
+  sitasi `articleId` + halaman PDF), (3) Poin Kritis dan Jebakan Umum,
+  (4) Pemetaan Langsung ke Skripsi, dan (5) Pertanyaan Sidang Khas dan Kerangka
+  Jawaban. Kompilasi ke PDF via `md-pdf-scholar` lalu `git commit` dan `git push`.
