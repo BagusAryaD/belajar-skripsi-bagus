@@ -12,7 +12,7 @@
 |---|---|---|---|---|
 | 0 | Penyegaran Fondasi (OLS/GLS, Normal Multivariat, MLE) | tuntas (Subtopik 0.1 dan 0.2 selesai beserta pembahasan latihan) | `demidenko-2013` (pendamping) | Ditambahkan sesuai hasil asesmen baseline |
 | 1 | LMM, Komponen Ragam, dan BLUP | tuntas (Subtopik 1.1–1.4 selesai beserta pembahasan latihan) | `demidenko-2013` | Selesai utuh dengan `demidenko-2013`; terminologi ICC & *design effect* di 1.2 didampingi `snijders-2012` |
-| 2 | Algoritma EM pada LMM | sedang berjalan (Subtopik 2.1–2.3 tuntas beserta pembahasan latihan; materi Subtopik 2.4 sudah disusun dan menunggu diskusi/latihan) | `demidenko-2013` (+ `hajjem-2011`, `wu-2010`) | Keputusan sumber hulu: lanjut memakai `demidenko-2013` (Bab 2 Bagian 2.12) sebagai sumber utama, didampingi `hajjem-2011` dan `wu-2010` |
+| 2 | Algoritma EM pada LMM | tuntas (Subtopik 2.1–2.4 selesai beserta pembahasan latihan) | `demidenko-2013` (+ `hajjem-2011`, `wu-2010`) | Selesai utuh dengan `demidenko-2013` (Bab 2 Bagian 2.12 & 2.15.5), didampingi `hajjem-2011`, `hajjem-2014`, dan `wu-2010` |
 | 3 | CART, *Random Forest*, OOB, `sample_weight` | belum dimulai | `breiman-2001` (+ `hastie-2009`) | Bedakan kriteria regresi (MSE) vs klasifikasi (Gini), kenalkan OOB dari nol, konfirmasi sumber hulu CART (Breiman et al. 1984) sebelum mulai |
 | 4 | MERT, RE-EM *Tree*, dan MERF | belum dimulai | `hajjem-2014` (`hajjem-2011`, `sela-2012`) | Sumber primer lengkap di `ref/` |
 | 5 | *Plausible Values* dan *Rubin's Rules* | belum dimulai | sementara `huang-2024-pv` | Konfirmasi sumber hulu (Rubin 1987 / von Davier et al. 2009) sebelum mulai |
@@ -29,5 +29,5 @@
 
 ## Langkah berikutnya
 
-1. Diskusikan **Modul 2, Subtopik 2.4** (`04-kriteria-konvergensi-dan-gll.md`) dan selesaikan 2 soal latihan pemahaman singkat untuk menuntaskan Modul 2.
+1. Sepakati format dan isi **rangkuman *key takeaways* per modul** (untuk Modul 0, Modul 1, dan Modul 2 yang sudah tuntas, lalu dijadikan standar untuk Modul 3–6).
 2. Sebelum masuk **Modul 3** (CART, *Random Forest*, OOB, `sample_weight`), konfirmasi keputusan sumber hulu CART (Breiman et al. 1984 vs lanjut memakai `hastie-2009` + `breiman-2001`).
