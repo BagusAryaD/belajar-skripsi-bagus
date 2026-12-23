@@ -152,6 +152,15 @@ $$
 
 Setelah pasangan terbaik $(j^*, s^*)$ ditemukan, data dipecah menjadi dua *child node*, lalu proses yang sama diulang secara rekursif pada masing-masing *child node* hingga aturan berhenti terpenuhi.
 
+> **Jembatan Intuisi *Decision Tree* dan Prosedur Algoritmik:** Dalam kerangka *decision tree*, setiap *internal node* adalah satu **aturan pertanyaan biner** berbentuk *"Apakah $X_j \le s$?"* (jawaban **Ya** masuk *left child*, jawaban **Tidak** masuk *right child*). Pada CART regresi, pemilihan **variabel pertanyaan ($j$)** dan **ambang batas *split* ($s$)** tidak dipisah, melainkan dicari serentak melalui urutan berikut:
+>
+> 1. Mulai pada *root node* yang memuat seluruh $N$ amatan.
+> 2. Pada *node* aktif, periksa setiap variabel penjelas $j = 1, \dots, p$. Untuk tiap $j$, urutkan nilai unik $X_j$ yang ada di *node* tersebut dan bentuk seluruh kandidat *split point* $s$ (titik tengah antara dua nilai berurutan).
+> 3. Untuk setiap pasangan kandidat $(j, s)$, hitung rata-rata kedua calon *child node* ($\hat{c}_1, \hat{c}_2$) serta total jumlah kuadrat residual $\text{SSE}_{\text{total}}(j, s) = \text{SSE}_1 + \text{SSE}_2$.
+> 4. Pilih **satu** pasangan optimal $(j^*, s^*)$ dengan $\text{SSE}_{\text{total}}$ paling kecil (setara dengan $\Delta\text{SSE}$ paling besar). Pasangan ini ditetapkan sebagai pertanyaan *"Apakah $X_{j^*} \le s^*$?"* pada *node* tersebut.
+> 5. Pecah amatan ke *left child* ($X_{j^*} \le s^*$) dan *right child* ($X_{j^*} > s^*$).
+> 6. Ulangi langkah 2 sampai 5 secara rekursif pada setiap *child node* sampai aturan berhenti terpenuhi (misalnya ukuran *node* $N_m \le n_{\min}$, kedalaman maksimum tercapai, atau nilai respon di dalam *node* sudah identik). *Node* yang berhenti dipecah menjadi ***leaf node*** dengan prediksi konstanta $\hat{c}_m = \bar{y}_{R_m}$.
+
 #### 2.3. Hubungan SSE, *Node Impurity* MSE ($Q_m(T)$), dan Dekomposisi Penurunan SSE
 
 `hastie-2009` (Bab 9 Bagian 9.2.2, Persamaan 9.15, hlm. PDF 327) mendefinisikan ukuran *node impurity* untuk regresi sebagai *mean squared error* (MSE) di dalam *node* $m$:
@@ -335,6 +344,26 @@ Ringkasan seluruh $10$ kandidat *split* pada *root node*:
 | $X_2$ | $7{,}50$ | $5$ | $466$ | $10.720$ | $1$ | $550$ | $0$ | $10.720$ | $5.880$ |
 
 *Root split* terbaik yang dipilih *greedy algorithm* adalah **$X_1 \le 0{,}25$** karena memberikan $\text{SSE}_{\text{total}}$ paling kecil ($1.600$) dan $\Delta\text{SSE}$ paling besar ($15.000$).
+
+Jika digambarkan sebagai pohon keputusan (*decision tree*) pada kedalaman pertama, hasil pemilihan pasangan $(j^*, s^*) = (1, 0{,}25)$ membentuk aturan pertanyaan berikut:
+
+```text
+                    [ Root Node: siswa {1,2,3,4,5,6} ]
+                    [   N = 6, c_0 = 480, SSE = 16.600 ]
+                                     |
+                           Apakah X1 <= 0,25 ?
+                          /                   \
+                   Ya (<= 0,25)            Tidak (> 0,25)
+                        /                       \
+   [ Left Child (R1): siswa {1,2,3} ]     [ Right Child (R2): siswa {4,5,6} ]
+   [  N1 = 3, c1 = 430, SSE1 = 800  ]     [  N2 = 3, c2 = 530, SSE2 = 800   ]
+          |                                       |
+   (jika belum berhenti, cari               (jika belum berhenti, cari
+    pertanyaan (j*, s*) berikutnya           pertanyaan (j*, s*) berikutnya
+    di dalam R1 sampai leaf node)            di dalam R2 sampai leaf node)
+```
+
+Apabila aturan berhenti ditetapkan pada kedalaman $1$ (atau $n_{\min} = 3$), maka $R_1$ dan $R_2$ langsung menjadi *leaf node* sehingga setiap siswa baru dengan $\text{ESCS} \le 0{,}25$ diprediksi memiliki skor $430$, sedangkan siswa dengan $\text{ESCS} > 0{,}25$ diprediksi memiliki skor $530$. Jika pohon masih diizinkan tumbuh lebih dalam (misalnya $n_{\min} = 2$), prosedur langkah 2 sampai 5 kembali dijalankan secara terpisah di dalam $R_1$ dan di dalam $R_2$ (yang akan diuji langsung pada Latihan 1).
 
 #### Langkah 3: Bukti Numerik Ketidakstabilan Pohon Tunggal (*Instability of Trees*)
 
