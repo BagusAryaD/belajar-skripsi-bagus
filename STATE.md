@@ -13,7 +13,7 @@
 | 0 | Penyegaran Fondasi (OLS/GLS, Normal Multivariat, MLE) | tuntas (Subtopik 0.1–0.2 + rangkuman `99-rangkuman-modul-0`) | `demidenko-2013` (pendamping) | Ditambahkan sesuai hasil asesmen baseline |
 | 1 | LMM, Komponen Ragam, dan BLUP | tuntas (Subtopik 1.1–1.4 + rangkuman `99-rangkuman-modul-1`) | `demidenko-2013` | Selesai utuh dengan `demidenko-2013`; terminologi ICC & *design effect* di 1.2 didampingi `snijders-2012` |
 | 2 | Algoritma EM pada LMM | tuntas (Subtopik 2.1–2.4 + rangkuman `99-rangkuman-modul-2`) | `demidenko-2013` (+ `hajjem-2011`, `wu-2010`) | Selesai utuh dengan `demidenko-2013` (Bab 2 Bagian 2.12 & 2.15.5), didampingi `hajjem-2011`, `hajjem-2014`, dan `wu-2010` |
-| 3 | CART, *Random Forest*, OOB, `sample_weight` | berjalan (Subtopik 3.1 ditulis, menunggu latihan) | `breiman-2001` (+ `hastie-2009`) | Keputusan sumber hulu: langsung lanjut memakai `hastie-2009` (CART regresi) + `breiman-2001` (RF) tanpa menambah Breiman et al. (1984) |
+| 3 | CART, *Random Forest*, OOB, `sample_weight` | berjalan (Subtopik 3.1 tuntas; siap lanjut 3.2) | `breiman-2001` (+ `hastie-2009`) | Keputusan sumber hulu: langsung lanjut memakai `hastie-2009` (CART regresi) + `breiman-2001` (RF) tanpa menambah Breiman et al. (1984) |
 | 4 | MERT, RE-EM *Tree*, dan MERF | belum dimulai | `hajjem-2014` (`hajjem-2011`, `sela-2012`) | Sumber primer lengkap di `ref/` |
 | 5 | *Plausible Values* dan *Rubin's Rules* | belum dimulai | sementara `huang-2024-pv` | Konfirmasi sumber hulu (Rubin 1987 / von Davier et al. 2009) sebelum mulai |
 | 6 | Bobot Sampling Dua Level & MERF | belum dimulai | sementara `mang-2021`, `nguyen-kelley-2018` | Konfirmasi sumber hulu (Pfeffermann et al. 1998 / Rabe-Hesketh & Skrondal 2006) sebelum mulai |
@@ -29,5 +29,5 @@
 
 ## Langkah berikutnya
 
-1. Bahas jawaban latihan **Modul 3, Subtopik 3.1** (`materi/03-cart-rf-oob-sample-weight/01-pemisahan-rekursif-cart-regresi.md`) dan arsipkan pembahasannya ke file materi.
-2. Lanjut ke **Modul 3, Subtopik 3.2** (*bagging*, pemilihan acak prediktor $m_{\text{try}}$, dan pembentukan hutan pada *random forest* dari `breiman-2001`).
+1. Susun **Modul 3, Subtopik 3.2** (*bagging*, pemilihan acak prediktor $m_{\text{try}}$, dan pembentukan hutan pada *random forest* dari `breiman-2001` dan `hastie-2009`).
+2. Lanjutkan bertahap ke **Subtopik 3.3** (OOB vs *in-sample*), **Subtopik 3.4** (*variable importance* dan `sample_weight`), lalu rangkuman `99-rangkuman-modul-3.md`.

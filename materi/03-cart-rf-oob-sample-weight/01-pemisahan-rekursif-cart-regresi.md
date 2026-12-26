@@ -410,3 +410,49 @@ Hanya karena pergeseran satu amatan ($y_3$), *root split* langsung berpindah dar
    - Bandingkan dengan *split* pada $X_1 \le -0{,}25$. Manakah yang menghasilkan $\Delta\text{SSE}$ lebih besar, dan mengapa hasilnya demikian?
 2. **Konseptual:**
    Mengapa penggunaan *Gini index* tidak tepat untuk membangun pohon di dalam MERF pada data literasi sains PISA 2025, dan mengapa sifat **hierarkis** CART menyebabkan pohon tunggal memiliki ragam tinggi (*high variance*)?
+
+#### Pembahasan Latihan (Subtopik 3.1)
+
+1. **Hitung mini (*split* lanjutan pada *child node* $R_1$):**
+   Diketahui *parent node* $R_1 = \{\text{siswa } 1, 2, 3\}$ dengan $N_1 = 3$, $X_1 = (-1{,}0, -0{,}5, 0{,}0)$, $y = (410, 430, 450)$, $\hat{c}_1 = 430$, dan $\text{SSE}_1 = 800$.
+   Rumus simbolik yang dipakai pada setiap kandidat *split*:
+   $$
+   \hat{c}_{1L} = \frac{1}{N_{1L}}\sum_{\mathbf{x}_i \in R_{1L}} y_i, \qquad
+   \hat{c}_{1R} = \frac{1}{N_{1R}}\sum_{\mathbf{x}_i \in R_{1R}} y_i, \qquad
+   \text{SSE}_{\text{total}} = \text{SSE}_{1L} + \text{SSE}_{1R}, \qquad
+   \Delta\text{SSE} = \text{SSE}_1 - \text{SSE}_{\text{total}} = \frac{N_{1L} N_{1R}}{N_1}(\hat{c}_{1L} - \hat{c}_{1R})^2
+   $$
+
+   - **Kandidat 1 ($X_1 \le -0{,}75$):**
+     Pemetaan simbol: $R_{1L} = \{\text{siswa } 1\}$ ($N_{1L} = 1$, $y = 410$) dan $R_{1R} = \{\text{siswa } 2, 3\}$ ($N_{1R} = 2$, $y = 430, 450$).
+     Substitusi angka:
+     $$
+     \hat{c}_{1L} = \frac{410}{1} = 410, \qquad \text{SSE}_{1L} = (410 - 410)^2 = 0
+     $$
+     $$
+     \hat{c}_{1R} = \frac{430 + 450}{2} = 440, \qquad \text{SSE}_{1R} = (430 - 440)^2 + (450 - 440)^2 = 100 + 100 = 200
+     $$
+     $$
+     \text{SSE}_{\text{total}} = 0 + 200 = 200, \qquad \Delta\text{SSE} = 800 - 200 = 600
+     $$
+     Verifikasi dengan identitas dekomposisi: $\Delta\text{SSE} = \frac{1 \times 2}{3}(410 - 440)^2 = \frac{2}{3} \times 900 = 600$.
+
+   - **Kandidat 2 ($X_1 \le -0{,}25$):**
+     Pemetaan simbol: $R_{1L} = \{\text{siswa } 1, 2\}$ ($N_{1L} = 2$, $y = 410, 430$) dan $R_{1R} = \{\text{siswa } 3\}$ ($N_{1R} = 1$, $y = 450$).
+     Substitusi angka:
+     $$
+     \hat{c}_{1L} = \frac{410 + 430}{2} = 420, \qquad \text{SSE}_{1L} = (410 - 420)^2 + (430 - 420)^2 = 100 + 100 = 200
+     $$
+     $$
+     \hat{c}_{1R} = \frac{450}{1} = 450, \qquad \text{SSE}_{1R} = (450 - 450)^2 = 0
+     $$
+     $$
+     \text{SSE}_{\text{total}} = 200 + 0 = 200, \qquad \Delta\text{SSE} = 800 - 200 = 600
+     $$
+     Verifikasi dengan identitas dekomposisi: $\Delta\text{SSE} = \frac{2 \times 1}{3}(420 - 450)^2 = \frac{2}{3} \times 900 = 600$.
+
+   - **Perbandingan dan alasan:** kedua kandidat menghasilkan $\text{SSE}_{\text{total}} = 200$ dan $\Delta\text{SSE} = 600$ yang **persis sama (seri / *tie*)**. Penyebabnya adalah nilai respon $y = (410, 430, 450)$ simetris dengan jarak seragam ($20$ poin antar amatan), sehingga partisi ukuran $(1, 2)$ dan $(2, 1)$ sama-sama menghasilkan hasil kali ukuran $N_{1L} N_{1R} = 2$ dan selisih rata-rata $|\hat{c}_{1L} - \hat{c}_{1R}| = 30$. Dalam implementasi perangkat lunak seperti `scikit-learn`, kondisi seri diselesaikan secara deterministik menurut urutan pencarian atau secara acak bergantung pada *random seed*.
+
+2. **Konseptual (*Gini index* dan ketidakstabilan pohon tunggal):**
+   - **Mengapa *Gini index* tidak tepat pada PISA 2025:** *Gini index* $\sum_{k=1}^{K} \hat{p}_{mk}(1 - \hat{p}_{mk})$ (`hastie-2009`, Persamaan 9.17, hlm. PDF 328) hanya terdefinisi untuk **proporsi kelas kategorik** $\hat{p}_{mk}$ pada pohon klasifikasi. Skor literasi sains PISA 2025 (serta respon terkoreksi $y_{ij}^* = y_{ij} - \mathbf{z}_{ij}^\top \hat{\mathbf{b}}_i$ di dalam MERF) merupakan **variabel respon kontinu** ($y_i \in \mathbb{R}$), sehingga kriteria *node impurity* yang sah digunakan adalah **MSE (*squared-error*)** $Q_m(T) = \frac{1}{N_m}\sum_{\mathbf{x}_i \in R_m}(y_i - \hat{c}_m)^2$.
+   - **Mengapa sifat hierarkis CART memicu ragam tinggi (*high variance*):** CART memecah data secara berurutan dari atas ke bawah (*top-down*). Apabila perubahan kecil pada data menggeser pemilihan $(j^*, s^*)$ pada *top split*, maka komposisi amatan yang masuk ke *left child* dan *right child* ikut berubah total. Akibatnya, seluruh *split* pada level-level di bawahnya ikut berubah (*propagated down*, `hastie-2009`, Bab 9 Bagian 9.2.4, hlm. PDF 331), sehingga prediksi pohon tunggal sangat sensitif terhadap fluktuasi sampel.
