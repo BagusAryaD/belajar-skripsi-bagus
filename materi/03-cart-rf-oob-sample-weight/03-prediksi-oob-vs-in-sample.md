@@ -250,8 +250,6 @@ Rasio $\frac{\text{MSE}_{\text{in}}}{\text{MSE}_{\text{OOB}}} = \frac{51{,}84}{3
    - Selama iterasi EM pada **data latih**, setiap siswa ke-$i$ berada di dalam sampel pelatihan sehingga sekitar $63{,}2\%$ pohon sudah melihatnya. Jika prediksi *in-sample* dipakai, residual $\mathbf{y}_i - \hat{f}(\mathbf{X}_i)$ menyusut secara semu dan mendistorsi dugaan $\hat{\mathbf{b}}_i$, $\hat{\sigma}^2$, serta $\hat{\mathbf{D}}$. Prediksi OOB mencegah *overfitting* tersebut karena hanya memakai pohon yang tidak pernah melihat siswa ke-$i$ (`hajjem-2014`, hlm. PDF 4).
    - Sebaliknya, pada **data uji** (siswa baru), tidak ada satu pun dari $B$ pohon yang pernah melihat amatan tersebut saat pelatihan. Seluruh $B$ pohon otomatis bersifat *out-of-sample*, sehingga merata-ratakan seluruh $B$ pohon memberikan ragam prediksi paling kecil tanpa risiko bias *in-sample*.
 
-<div style="page-break-before: always;"></div>
-
 #### Catatan Tambahan Hasil Diskusi (Subtopik 3.3)
 
 1. **Relevansi OOB pada data baru / *test set*:** Untuk memprediksi amatan di *test set* atau data baru (*unseen data*), mekanisme OOB memang tidak dipakai karena seluruh $B$ pohon belum pernah melihat amatan tersebut saat pelatihan, sehingga prediksi selalu menggunakan rata-rata penuh seluruh $B$ pohon.
