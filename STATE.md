@@ -13,7 +13,7 @@
 | 0 | Penyegaran Fondasi (OLS/GLS, Normal Multivariat, MLE) | tuntas (Subtopik 0.1–0.2 + rangkuman `99-rangkuman-modul-0`) | `demidenko-2013` (pendamping) | Ditambahkan sesuai hasil asesmen baseline |
 | 1 | LMM, Komponen Ragam, dan BLUP | tuntas (Subtopik 1.1–1.4 + rangkuman `99-rangkuman-modul-1`) | `demidenko-2013` | Selesai utuh dengan `demidenko-2013`; terminologi ICC & *design effect* di 1.2 didampingi `snijders-2012` |
 | 2 | Algoritma EM pada LMM | tuntas (Subtopik 2.1–2.4 + rangkuman `99-rangkuman-modul-2`) | `demidenko-2013` (+ `hajjem-2011`, `wu-2010`) | Selesai utuh dengan `demidenko-2013` (Bab 2 Bagian 2.12 & 2.15.5), didampingi `hajjem-2011`, `hajjem-2014`, dan `wu-2010` |
-| 3 | CART, *Random Forest*, OOB, `sample_weight` | berjalan (Subtopik 3.1–3.2 tuntas, 3.3 ditulis menunggu latihan) | `breiman-2001` (+ `hastie-2009`) | Keputusan sumber hulu: langsung lanjut memakai `hastie-2009` (CART regresi) + `breiman-2001` (RF) tanpa menambah Breiman et al. (1984) |
+| 3 | CART, *Random Forest*, OOB, `sample_weight` | berjalan (Subtopik 3.1–3.3 tuntas, 3.4 ditulis menunggu latihan) | `breiman-2001` (+ `hastie-2009`) | Keputusan sumber hulu: langsung lanjut memakai `hastie-2009` (CART regresi) + `breiman-2001` (RF) tanpa menambah Breiman et al. (1984) |
 | 4 | MERT, RE-EM *Tree*, dan MERF | belum dimulai | `hajjem-2014` (`hajjem-2011`, `sela-2012`) | Sumber primer lengkap di `ref/` |
 | 5 | *Plausible Values* dan *Rubin's Rules* | belum dimulai | sementara `huang-2024-pv` | Konfirmasi sumber hulu (Rubin 1987 / von Davier et al. 2009) sebelum mulai |
 | 6 | Bobot Sampling Dua Level & MERF | belum dimulai | sementara `mang-2021`, `nguyen-kelley-2018` | Konfirmasi sumber hulu (Pfeffermann et al. 1998 / Rabe-Hesketh & Skrondal 2006) sebelum mulai |
@@ -29,5 +29,5 @@
 
 ## Langkah berikutnya
 
-1. Bahas jawaban latihan **Modul 3, Subtopik 3.3** (`materi/03-cart-rf-oob-sample-weight/03-prediksi-oob-vs-in-sample.md`) dan arsipkan pembahasannya ke file materi.
-2. Lanjutkan ke **Subtopik 3.4** (*variable importance* dan mekanisme `sample_weight` pada `scikit-learn`), lalu tutup Modul 3 dengan rangkuman `99-rangkuman-modul-3.md`.
+1. Bahas jawaban latihan **Modul 3, Subtopik 3.4** (`materi/03-cart-rf-oob-sample-weight/04-variable-importance-dan-sample-weight.md`) dan arsipkan pembahasannya ke file materi.
+2. Buat rangkuman *Key Takeaways* penutup Modul 3 (`materi/03-cart-rf-oob-sample-weight/99-rangkuman-modul-3.md` dan `.pdf`), lalu lanjut ke **Modul 4** (MERT, RE-EM *Tree*, dan MERF dari `hajjem-2011`, `sela-2012`, `hajjem-2014`).

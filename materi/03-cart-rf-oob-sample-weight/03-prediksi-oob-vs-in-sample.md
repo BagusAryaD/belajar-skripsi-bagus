@@ -212,3 +212,47 @@ Rasio $\frac{\text{MSE}_{\text{in}}}{\text{MSE}_{\text{OOB}}} = \frac{51{,}84}{3
    - Pada sebuah *random forest* dengan $B = 300$ pohon, seorang siswa tercatat *in-bag* pada $190$ pohon dengan rata-rata prediksi $\hat{f}_{\text{in-bag}} = 500$ (padahal skor aslinya $y_i = 500$, sehingga $e_i^{\text{in-bag}} = 0$) dan OOB pada $110$ pohon dengan rata-rata prediksi $\hat{f}_{\text{OOB}} = 470$. Hitung residual OOB ($e_i^{\text{OOB}}$), residual *in-sample* ($e_i^{\text{in}}$), serta rasio kuadratnya $\left(e_i^{\text{in}}\right)^2 / \left(e_i^{\text{OOB}}\right)^2$.
 2. **Konseptual:**
    Mengapa pada MERF (`hajjem-2014`, hlm. PDF 4) kita menggunakan **prediksi OOB** untuk $\hat{f}(\mathbf{X}_i)$ selama iterasi EM pada data latih, tetapi tetap menggunakan **rata-rata seluruh $B$ pohon** saat memprediksi siswa baru pada data uji?
+
+#### Pembahasan Latihan (Subtopik 3.3)
+
+1. **Hitung mini (peluang OOB dan dekomposisi residual):**
+   - **Peluang eksak OOB untuk $N = 5$:**
+     Rumus simbolik: $P(A_{ib} = 0) = \left(1 - \frac{1}{N}\right)^N$.
+     Pemetaan simbol: $N = 5$.
+     Substitusi angka:
+     $$
+     P(A_{ib} = 0) = \left(1 - \frac{1}{5}\right)^5 = (0{,}8)^5 = 0{,}32768
+     $$
+     Nilai ini sedikit lebih kecil daripada batas asimtotiknya $e^{-1} \approx 0{,}3679$ (selisih sekitar $0{,}0402$). Semakin besar $N$, nilai $\left(1 - \frac{1}{N}\right)^N$ semakin mendekati $0{,}3679$ dari bawah.
+
+   - **Residual OOB vs *in-sample* ($B = 300$):**
+     Rumus simbolik:
+     $$
+     e_i^{\text{OOB}} = y_i - \hat{f}_{\text{OOB}}(\mathbf{x}_i), \qquad
+     e_i^{\text{in}} = \frac{B_i^{\text{in}}}{B} e_i^{\text{in-bag}} + \frac{B_i^{\text{OOB}}}{B} e_i^{\text{OOB}}
+     $$
+     Pemetaan simbol: $B = 300$, $B_i^{\text{in}} = 190$, $B_i^{\text{OOB}} = 110$, $y_i = 500$, $\hat{f}_{\text{in-bag}} = 500$ ($e_i^{\text{in-bag}} = 0$), dan $\hat{f}_{\text{OOB}} = 470$.
+     Substitusi angka:
+     $$
+     e_i^{\text{OOB}} = 500 - 470 = +30
+     $$
+     $$
+     e_i^{\text{in}} = \frac{190}{300}(0) + \frac{110}{300}(30) = \frac{11}{30} \times 30 = +11
+     $$
+     (Verifikasi langsung: $\hat{f}_{\text{in}} = \frac{190(500) + 110(470)}{300} = \frac{146.700}{300} = 489$, sehingga $e_i^{\text{in}} = 500 - 489 = +11$.)
+     Rasio kuadrat residualnya adalah:
+     $$
+     \frac{\left(e_i^{\text{in}}\right)^2}{\left(e_i^{\text{OOB}}\right)^2} = \frac{11^2}{30^2} = \frac{121}{900} \approx 0{,}1344
+     $$
+     Angka ini hampir persis sama dengan batas asimtotik $e^{-2} \approx 0{,}1353$: lebih dari $86\%$ besaran kuadrat residual hilang secara semu pada prediksi *in-sample*.
+
+2. **Konseptual (OOB saat pelatihan MERF vs seluruh $B$ pohon pada data uji):**
+   - Selama iterasi EM pada **data latih**, setiap siswa ke-$i$ berada di dalam sampel pelatihan sehingga sekitar $63{,}2\%$ pohon sudah melihatnya. Jika prediksi *in-sample* dipakai, residual $\mathbf{y}_i - \hat{f}(\mathbf{X}_i)$ menyusut secara semu dan mendistorsi dugaan $\hat{\mathbf{b}}_i$, $\hat{\sigma}^2$, serta $\hat{\mathbf{D}}$. Prediksi OOB mencegah *overfitting* tersebut karena hanya memakai pohon yang tidak pernah melihat siswa ke-$i$ (`hajjem-2014`, hlm. PDF 4).
+   - Sebaliknya, pada **data uji** (siswa baru), tidak ada satu pun dari $B$ pohon yang pernah melihat amatan tersebut saat pelatihan. Seluruh $B$ pohon otomatis bersifat *out-of-sample*, sehingga merata-ratakan seluruh $B$ pohon memberikan ragam prediksi paling kecil tanpa risiko bias *in-sample*.
+
+<div style="page-break-before: always;"></div>
+
+#### Catatan Tambahan Hasil Diskusi (Subtopik 3.3)
+
+1. **Relevansi OOB pada data baru / *test set*:** Untuk memprediksi amatan di *test set* atau data baru (*unseen data*), mekanisme OOB memang tidak dipakai karena seluruh $B$ pohon belum pernah melihat amatan tersebut saat pelatihan, sehingga prediksi selalu menggunakan rata-rata penuh seluruh $B$ pohon.
+2. **Mengapa OOB tetap vital meskipun sudah ada *train-test split*:** Meskipun data sudah dipisah menjadi *train* dan *test*, *test set* harus dikunci sampai evaluasi akhir agar bebas *data leakage*. Di dalam fase *training* itu sendiri, OOB menjalankan tiga peran penting: (a) menyediakan prediksi *out-of-sample* bagi data *train* di dalam loop EM MERF agar estimasi BLUP $\hat{\mathbf{b}}_i$ dan komponen ragam $(\hat{\sigma}^2, \hat{\mathbf{D}})$ tidak terdistorsi oleh *overfitting* *in-sample* (`hajjem-2014`, hlm. PDF 4), (b) menjadi ukuran galat generalisasi gratis untuk *tuning* $m_{\text{try}}$, $n_{\min}$, dan pemantauan konvergensi jumlah pohon $B$ tanpa *cross-validation* berulang (`hastie-2009`, hlm. PDF 612), serta (c) menjadi basis evaluasi *permutation variable importance* (`breiman-2001`, hlm. PDF 7 dan 19).
