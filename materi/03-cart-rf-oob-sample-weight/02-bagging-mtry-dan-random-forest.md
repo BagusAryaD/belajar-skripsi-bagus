@@ -259,6 +259,8 @@ Perhatikan dua hal penting dari tabel di atas:
 2. **Konseptual:**
    Berdasarkan Teorema 11.1 dan Teorema 11.2 (`breiman-2001`), mengapa menambah jumlah pohon $B$ menjadi sangat besar (misalnya dari $100$ menjadi $1.000$) **tidak menyebabkan *overfitting*** pada *random forest*, tetapi memperkecil $m_{\text{try}}$ secara ekstrem (misalnya $m_{\text{try}} = 1$ ketika ada banyak variabel tidak relevan) justru dapat memperburuk galat prediksi?
 
+<div style="page-break-before: always;"></div>
+
 #### Pembahasan Latihan (Subtopik 3.2)
 
 1. **Hitung mini (Persamaan 15.1):**
