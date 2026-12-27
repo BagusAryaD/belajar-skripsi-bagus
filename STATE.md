@@ -14,7 +14,7 @@
 | 1 | LMM, Komponen Ragam, dan BLUP | tuntas (Subtopik 1.1–1.4 + rangkuman `99-rangkuman-modul-1`) | `demidenko-2013` | Selesai utuh dengan `demidenko-2013`; terminologi ICC & *design effect* di 1.2 didampingi `snijders-2012` |
 | 2 | Algoritma EM pada LMM | tuntas (Subtopik 2.1–2.4 + rangkuman `99-rangkuman-modul-2`) | `demidenko-2013` (+ `hajjem-2011`, `wu-2010`) | Selesai utuh dengan `demidenko-2013` (Bab 2 Bagian 2.12 & 2.15.5), didampingi `hajjem-2011`, `hajjem-2014`, dan `wu-2010` |
 | 3 | CART, *Random Forest*, OOB, `sample_weight` | tuntas (Subtopik 3.1–3.4 + rangkuman `99-rangkuman-modul-3`) | `breiman-2001` (+ `hastie-2009`) | Keputusan sumber hulu: langsung lanjut memakai `hastie-2009` (CART regresi) + `breiman-2001` (RF) tanpa menambah Breiman et al. (1984) |
-| 4 | MERT, RE-EM *Tree*, dan MERF | belum dimulai | `hajjem-2014` (`hajjem-2011`, `sela-2012`) | Sumber primer lengkap di `ref/` |
+| 4 | MERT, RE-EM *Tree*, dan MERF | berjalan (Subtopik 4.1 ditulis, menunggu latihan) | `hajjem-2014` (`hajjem-2011`, `sela-2012`) | Sumber primer lengkap di `ref/`; silabus Modul 4 sudah diverifikasi sesuai |
 | 5 | *Plausible Values* dan *Rubin's Rules* | belum dimulai | sementara `huang-2024-pv` | Konfirmasi sumber hulu (Rubin 1987 / von Davier et al. 2009) sebelum mulai |
 | 6 | Bobot Sampling Dua Level & MERF | belum dimulai | sementara `mang-2021`, `nguyen-kelley-2018` | Konfirmasi sumber hulu (Pfeffermann et al. 1998 / Rabe-Hesketh & Skrondal 2006) sebelum mulai |
 
@@ -29,4 +29,4 @@
 
 ## Langkah berikutnya
 
-1. Mulai **Modul 4, Subtopik 4.1** (eskalasi MERT dari `hajjem-2011` dan RE-EM *Tree* dari `sela-2012`: mengganti $\mathbf{X}_i\boldsymbol{\beta}$ dengan pohon CART tunggal di dalam loop EM/REML). Seluruh sumber primer Modul 4 (`hajjem-2011`, `sela-2012`, `hajjem-2014`) sudah 100% tersedia di `ref/`.
+1. Selesaikan diskusi dan pembahasan latihan **Modul 4, Subtopik 4.1** (`01-mert-dan-reem-tree.md`), lalu lanjut ke **Subtopik 4.2** (bedah penuh Step 0 sampai Step 3 MERF dari `hajjem-2014`).
