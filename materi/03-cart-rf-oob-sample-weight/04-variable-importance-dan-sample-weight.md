@@ -61,17 +61,17 @@ Jika $X_\ell$ benar-benar penting bagi prediksi, mengacak nilainya akan merusak 
 
 ### 2. Mekanisme `sample_weight` pada `RandomForestRegressor` (`scikit-learn`)
 
-Pada data survei kompleks seperti PISA 2025, setiap siswa memiliki bobot sampling $w_i > 0$. Ketika kita memanggil `rf.fit(X, y, sample_weight=w)` pada `RandomForestRegressor` di `scikit-learn`, ada dua mekanisme internal yang **wajib dibedakan secara tegas**:
+Pada data survei kompleks seperti PISA 2025, setiap siswa memiliki bobot sampling $w_i > 0$. Ketika kita memanggil `rf.fit(X, y, sample_weight=w)` pada `RandomForestRegressor` di `scikit-learn` (`sklearn/ensemble/_forest.py`, fungsi `_parallel_build_trees`), ada **dua mekanisme internal berurutan** yang wajib dibedakan secara tegas:
 
-1. **Penarikan *bootstrap* tetap *uniform* (tidak terboboti):**
-   Di dalam `sklearn.ensemble._forest._generate_sample_indices`, indeks sampel *bootstrap* $\mathcal{T}_b$ tetap ditarik secara acak seragam dengan pengembalian (`randint(0, N, N)`), sehingga setiap baris data latih tetap memiliki peluang $\frac{1}{N}$ per tarikan (dan peluang OOB tetap $(1 - 1/N)^N \to e^{-1}$). Misalkan $k_{ib} \in \{0, 1, 2, \dots\}$ adalah frekuensi kemunculan amatan ke-$i$ di sampel *bootstrap* pohon ke-$b$ ($\sum_{i=1}^{N} k_{ib} = N$). Maka **vektor bobot efektif** yang diterima pohon ke-$b$ adalah hasil kali elemen demi elemen (*Hadamard product*):
-   $$
-   \tilde{\mathbf{w}}_b = \mathbf{k}_b \odot \mathbf{w} \in \mathbb{R}_{\ge 0}^{N \times 1}, \qquad \tilde{w}_{ib} = k_{ib} \cdot w_i
-   $$
+#### 2.1. Mekanisme 1: Penarikan *Bootstrap* Tetap *Uniform* (Tidak Terboboti)
 
-#### Ilustrasi Eksplisit Pembentukan Vektor Bobot Efektif $\tilde{\mathbf{w}}_b$
+Di dalam `_generate_sample_indices`, indeks sampel *bootstrap* $\mathcal{T}_b$ tetap ditarik secara acak seragam dengan pengembalian (`randint(0, N, N)`), sehingga setiap baris data latih tetap memiliki peluang $\frac{1}{N}$ per tarikan (dan peluang OOB tetap $(1 - 1/N)^N \to e^{-1}$). Selanjutnya, `scikit-learn` menghitung frekuensi kemunculan tiap amatan $k_{ib} \in \{0, 1, 2, \dots\}$ menggunakan `np.bincount` ($\sum_{i=1}^{N} k_{ib} = N$), lalu membentuk **vektor bobot efektif** (`curr_sample_weight *= sample_counts`) sebagai hasil kali elemen demi elemen (*Hadamard product*):
 
-Untuk $N = 4$ siswa dengan vektor bobot survei $\mathbf{w} = (6, 2, 1, 1)^\top$ dan satu tarikan *bootstrap* $\mathcal{T}_b = \{1, 1, 3, 4\}$ (siswa $1$ terambil $2$ kali, siswa $2$ menjadi OOB, siswa $3$ dan $4$ terambil $1$ kali):
+$$
+\tilde{\mathbf{w}}_b = \mathbf{k}_b \odot \mathbf{w} \in \mathbb{R}_{\ge 0}^{N \times 1}, \qquad \tilde{w}_{ib} = k_{ib} \cdot w_i
+$$
+
+**Ilustrasi eksplisit pembentukan $\tilde{\mathbf{w}}_b$:** untuk $N = 4$ siswa dengan vektor bobot survei $\mathbf{w} = (6, 2, 1, 1)^\top$ dan satu tarikan *bootstrap* $\mathcal{T}_b = \{1, 1, 3, 4\}$ (siswa $1$ terambil $2$ kali, siswa $2$ menjadi OOB, siswa $3$ dan $4$ terambil $1$ kali):
 
 $$
 \mathbf{k}_b = \begin{bmatrix}
@@ -101,15 +101,15 @@ $$
 \end{bmatrix}_{4 \times 1}
 $$
 
-2. **Pembobotan masuk pada kriteria *split*, *node impurity*, dan konstanta *leaf node*:**
-   Untuk setiap *node* $m$ pada pohon $T_b$ dengan jumlah bobot $W_m = \sum_{\mathbf{x}_i \in R_m} \tilde{w}_{ib} > 0$, fungsi objektif *weighted SSE* adalah:
-   $$
-   S_m^{(w)}(c_m) = \sum_{\mathbf{x}_i \in R_m} \tilde{w}_{ib} (y_i - c_m)^2
-   $$
+#### 2.2. Mekanisme 2: Pembobotan pada *Split*, *Node Impurity*, dan *Leaf Node*
 
-#### Penurunan Matematis Konstanta Optimal *Leaf Node* Terbobot dan $\Delta\text{SSE}^{(w)}$
+Vektor bobot efektif $\tilde{\mathbf{w}}_b$ tersebut kemudian diteruskan langsung ke `tree.fit(..., sample_weight=curr_sample_weight)`. Untuk setiap *node* $m$ pada pohon $T_b$ dengan jumlah bobot $W_m = \sum_{\mathbf{x}_i \in R_m} \tilde{w}_{ib} > 0$, fungsi objektif *weighted SSE* yang diminimalkan adalah:
 
-Ambil turunan pertama $S_m^{(w)}(c_m)$ terhadap $c_m$ dan samakan dengan nol:
+$$
+S_m^{(w)}(c_m) = \sum_{\mathbf{x}_i \in R_m} \tilde{w}_{ib} (y_i - c_m)^2
+$$
+
+**Penurunan konstanta optimal *leaf node* terbobot dan $\Delta\text{SSE}^{(w)}$:** ambil turunan pertama $S_m^{(w)}(c_m)$ terhadap $c_m$ dan samakan dengan nol:
 
 $$
 \begin{aligned}
