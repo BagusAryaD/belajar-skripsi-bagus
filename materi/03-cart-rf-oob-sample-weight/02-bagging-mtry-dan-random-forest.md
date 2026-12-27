@@ -258,3 +258,29 @@ Perhatikan dua hal penting dari tabel di atas:
    Hitung $\operatorname{Var}\!\left(\hat{f}^{50}(\mathbf{x})\right)$ untuk Model A dan Model B. Manakah yang memiliki ragam lebih kecil, dan apakah menaikkan $B$ dari $50$ menjadi $5.000$ pada Model A dapat mengalahkan Model B? Jelaskan secara matematis.
 2. **Konseptual:**
    Berdasarkan Teorema 11.1 dan Teorema 11.2 (`breiman-2001`), mengapa menambah jumlah pohon $B$ menjadi sangat besar (misalnya dari $100$ menjadi $1.000$) **tidak menyebabkan *overfitting*** pada *random forest*, tetapi memperkecil $m_{\text{try}}$ secara ekstrem (misalnya $m_{\text{try}} = 1$ ketika ada banyak variabel tidak relevan) justru dapat memperburuk galat prediksi?
+
+#### Pembahasan Latihan (Subtopik 3.2)
+
+1. **Hitung mini (Persamaan 15.1):**
+   Rumus simbolik ragam rata-rata $B$ pohon berkorelasi (`hastie-2009`, Persamaan 15.1, hlm. PDF 607):
+   $$
+   \operatorname{Var}\!\left(\hat{f}^{B}(\mathbf{x})\right) = \rho\sigma^2 + \frac{1 - \rho}{B}\sigma^2
+   $$
+   - **Model A (*bagging*, $B = 50$):** pemetaan simbol $\rho_A = 0{,}50$, $\sigma_A^2 = 400$, $B = 50$.
+     $$
+     \operatorname{Var}\!\left(\hat{f}_{A}^{50}(\mathbf{x})\right) = (0{,}50)(400) + \frac{1 - 0{,}50}{50}(400) = 200 + 4 = 204
+     $$
+   - **Model B (*random forest*, $B = 50$):** pemetaan simbol $\rho_B = 0{,}10$, $\sigma_B^2 = 500$, $B = 50$.
+     $$
+     \operatorname{Var}\!\left(\hat{f}_{B}^{50}(\mathbf{x})\right) = (0{,}10)(500) + \frac{1 - 0{,}10}{50}(500) = 50 + 9 = 59
+     $$
+   - **Perbandingan dan efek menaikkan $B$ menjadi $5.000$ pada Model A:**
+     Model B memiliki ragam jauh lebih kecil ($59$ berbanding $204$). Jika $B$ pada Model A dinaikkan dari $50$ menjadi $5.000$, ragamnya hanya turun menjadi:
+     $$
+     \operatorname{Var}\!\left(\hat{f}_{A}^{5.000}(\mathbf{x})\right) = (0{,}50)(400) + \frac{0{,}50}{5.000}(400) = 200 + 0{,}04 = 200{,}04
+     $$
+     Secara matematis, karena $\frac{1 - \rho_A}{B}\sigma_A^2 > 0$ untuk setiap $B$ berhingga, ragam Model A **tidak pernah bisa turun di bawah batas bawah asimtotiknya** $\rho_A \sigma_A^2 = 200$. Oleh karena itu, berapa pun besarnya $B$, Model A **tidak akan pernah dapat mengalahkan** Model B ($59$).
+
+2. **Konseptual (Teorema 11.1 dan Teorema 11.2 `breiman-2001`):**
+   - **Mengapa memperbesar $B$ tidak memicu *overfitting*:** menurut Teorema 11.1 (`breiman-2001`, Persamaan 12, hlm. PDF 22), saat $B \to \infty$, *mean-squared generalization error* konvergen *almost surely* ke nilai batas $PE^*(\text{forest}) = \mathbb{E}_{\mathbf{X}, Y}(Y - \mathbb{E}_{\Theta} h(\mathbf{X}, \Theta))^2$. Menambah pohon hanya menekan komponen galat *Monte Carlo* $\frac{1-\rho}{B}\sigma^2$ menuju nol tanpa menambah kompleksitas fungsional rata-rata ansambel, sehingga tidak menyebabkan *overfitting*.
+   - **Mengapa $m_{\text{try}}$ terlalu kecil memperburuk galat prediksi:** menurut Teorema 11.2 (`breiman-2001`, hlm. PDF 22), $PE^*(\text{forest}) \le \bar{\rho}\,PE^*(\text{tree})$. Memperkecil $m_{\text{try}}$ secara ekstrem (misalnya $m_{\text{try}} = 1$ saat banyak prediktor tidak relevan) memang menurunkan korelasi antar residual $\bar{\rho}$, tetapi di saat yang sama membuat sebagian besar *node* terpaksa melakukan *split* pada prediktor yang lemah sehingga galat pohon individu $PE^*(\text{tree})$ melonjak tajam. Jika lonjakan $PE^*(\text{tree})$ lebih besar daripada penurunan $\bar{\rho}$, hasil kali $\bar{\rho}\,PE^*(\text{tree})$ justru membesar dan galat prediksi memburuk.
