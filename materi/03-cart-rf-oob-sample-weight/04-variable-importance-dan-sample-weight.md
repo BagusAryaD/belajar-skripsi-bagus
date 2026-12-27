@@ -210,3 +210,29 @@ Bobot siswa ke-$1$ yang $3$ kali lebih besar dari siswa ke-$2$ menarik rata-rata
 2. **Konseptual:**
    - Apa perbedaan mendasar cara kerja *impurity-based importance* (MDI) dan *OOB permutation importance*, serta mengapa MDI bisa bias pada variabel kontinu yang memiliki banyak nilai unik?
    - Pada `RandomForestRegressor.fit(X, y, sample_weight=w)` di `scikit-learn`, apakah siswa dengan `sample_weight` $10$ kali lebih besar memiliki peluang $10$ kali lebih besar untuk terpilih masuk ke sampel *bootstrap* suatu pohon? Jelaskan.
+
+#### Pembahasan Latihan (Subtopik 3.4)
+
+1. **Hitung mini (`sample_weight` dan invariansi skala):**
+   Rumus simbolik untuk *split* $X_1 \le 2{,}5$ ($R_L = \{1, 2\}$, $R_R = \{3, 4\}$):
+   $$
+   \hat{c}_L^{(w')} = \frac{1}{W_L'}\sum_{\mathbf{x}_i \in R_L} w_i' y_i, \qquad
+   \hat{c}_R^{(w')} = \frac{1}{W_R'}\sum_{\mathbf{x}_i \in R_R} w_i' y_i, \qquad
+   \Delta\text{SSE}^{(w')} = \frac{W_L' W_R'}{W'}\left(\hat{c}_L^{(w')} - \hat{c}_R^{(w')}\right)^2
+   $$
+   Pemetaan simbol: $\mathbf{w}' = (60, 20, 10, 10)^\top$, $W' = 100$, $W_L' = 60 + 20 = 80$, $W_R' = 10 + 10 = 20$, $\mathbf{y} = (400, 440, 500, 540)^\top$.
+   Substitusi angka:
+   $$
+   \hat{c}_L^{(w')} = \frac{60(400) + 20(440)}{80} = \frac{24.000 + 8.800}{80} = \frac{32.800}{80} = 410
+   $$
+   $$
+   \hat{c}_R^{(w')} = \frac{10(500) + 10(540)}{20} = \frac{5.000 + 5.400}{20} = \frac{10.400}{20} = 520
+   $$
+   $$
+   \Delta\text{SSE}^{(w')} = \frac{80 \times 20}{100}(410 - 520)^2 = 16 \times 12.100 = 193.600 = 10 \times 19.360
+   $$
+   **Kesimpulan:** rata-rata *leaf node* $\hat{c}_L^{(w')} = 410$ dan $\hat{c}_R^{(w')} = 520$ **persis sama** dengan $\mathbf{w} = (6, 2, 1, 1)^\top$, sedangkan $\Delta\text{SSE}^{(w')}$ seluruh kandidat *split* hanya terskala tepat $10$ kali lipat. Dengan demikian, mengalikan seluruh vektor bobot oleh satu konstanta positif $c > 0$ **tidak mengubah pilihan *split* optimal maupun nilai prediksi pohon** (sifat invariansi skala konstan).
+
+2. **Konseptual:**
+   - **Perbedaan MDI vs *OOB permutation importance* dan bias kardinalitas:** MDI (`hastie-2009`, Persamaan 10.42–10.43, hlm. PDF 387) mengakumulasi penurunan SSE ($\Delta\text{SSE}_t$) pada setiap *internal node* dari data *in-bag*, sedangkan *OOB permutation importance* (`breiman-2001`, hlm. PDF 19; `hastie-2009`, hlm. PDF 612) mengacak kolom $X_\ell$ hanya pada amatan OOB tiap pohon (tanpa melatih ulang) lalu merata-ratakan kenaikan MSE OOB. MDI rawan bias memihak variabel kontinu berkardinalitas tinggi karena variabel dengan banyak nilai unik menyediakan jauh lebih banyak kandidat *split point* $s$, sehingga peluangnya memenangkan *split* secara kebetulan dan mengumpulkan $\Delta\text{SSE}_t$ menjadi lebih besar dibandingkan variabel biner atau kategorik dengan sedikit kategori.
+   - **Apakah `sample_weight` memengaruhi peluang terpilih pada *bootstrap* `scikit-learn`?** **Tidak.** Pada `sklearn/ensemble/_forest.py` (`_parallel_build_trees` dan `_generate_sample_indices`), penarikan sampel *bootstrap* tetap dilakukan secara **seragam (*uniform*)** dengan peluang $\frac{1}{N}$ per tarikan. Siswa dengan `sample_weight` $10$ kali lebih besar tetap memiliki peluang yang sama untuk masuk sampel *bootstrap*, lalu bobotnya masuk melalui bobot efektif $\tilde{w}_{ib} = k_{ib} \cdot w_i$ (`curr_sample_weight *= sample_counts`) saat menghitung kriteria *split* terbobot $\Delta\text{SSE}^{(w)}$, *node impurity* $Q_m^{(w)}$, dan rata-rata *leaf node* terbobot $\hat{c}_m^{(w)}$.
