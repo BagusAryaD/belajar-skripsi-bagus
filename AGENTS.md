@@ -141,7 +141,7 @@ naskah skripsi:
 - **Hindari tanda baca & diksi terlarang** (terutama pada catatan di `materi/`):
   jangan memakai *em dash* (`—`), jangan memakai titik koma (`;`), dan hindari
   kata `artifisial`, `pada gilirannya`, `sahih`, `underestimasi`, `plafon`,
-  `pembelajaran mesin`, `model linear campuran`, `model campuran`, `praseleksi`,
+  `rezim`, `pembelajaran mesin`, `model linear campuran`, `model campuran`, `praseleksi`,
   `pengamatan latih`, `kendati demikian`, `hal ini dikarenakan`, `di mana`.
 
 ## Pencatatan progres
