@@ -103,19 +103,21 @@ skripsi. Artikel terapan hanya disinggung singkat sebagai konteks.
      terlalu rendah dan mendistorsi ketepatan prediktif.
   3. Penurunan rumus *Rubin's rules*: rata-rata titik $\bar{Q}$, ragam dalam
      imputasi $\bar{U}$, ragam antar imputasi $B$, dan ragam total $T$.
-  4. Penerapan pooling 10 PV pada HLM (`WeMix::mixPV`) vs MERF (tanpa BRR-Fay /
-     Opsi A).
+  4. Penerapan pooling 10 PV pada HLM (fungsi *wrapper* `mixPV` tutorial Huang di
+     atas `WeMix::mix` vs pooling manual karena `WeMix` 4.0.3 tidak mengekspor
+     `mixPV`) vs MERF (tanpa BRR-Fay / Opsi A).
 
 ---
 
 ## Modul 6 — Bobot Sampling Dua Level (*Pseudo-ML*) dan Integrasi ke MERF
 
-- **Sumber sementara di `ref/`:** `mang-2021` dan `nguyen-kelley-2018`.
-- **Catatan sumber hulu (wajib konfirmasi sebelum masuk Modul 6):** sumber
-  primer hulu belum ada di `ref/`, yaitu Pfeffermann, Skinner, Holmes,
-  Goldstein, & Rasbash (1998) (*Weighting for unequal selection probabilities in
-  multilevel models*, JRSS-B) dan Rabe-Hesketh & Skrondal (2006) (*Multilevel
-  modelling of complex survey data*, JRSS-A).
+- **Sumber primer utama di `ref/`:** `pfeffermann-1998` (*Weighting for unequal
+  selection probabilities in multilevel models*, JRSS-B) dan `rabe-hesketh-2006`
+  (*Multilevel modelling of complex survey data*, JRSS-A), didampingi
+  `mang-2021` (simulasi struktur sampling PISA) dan `nguyen-kelley-2018`
+  (operasional `EdSurvey`/`WeMix`).
+- **Catatan sumber hulu:** **100% lengkap dari sumber primer aslinya di `ref/`**
+  (`pfeffermann-1998` dan `rabe-hesketh-2006` sudah ditambahkan ke `Referensi/`).
 - **Subtopik:**
   1. Desain *multistage stratified cluster sampling* (PPS) PISA, bobot sekolah
      `W_NRASCHBWT`, bobot siswa final `W_FSTUWT`, dan bobot kondisional.
