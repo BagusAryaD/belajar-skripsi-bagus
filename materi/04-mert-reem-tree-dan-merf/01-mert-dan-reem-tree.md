@@ -286,3 +286,16 @@ Hasil ini memperlihatkan perbedaan konseptual yang tajam: RE-EM *Tree* langsung 
 
 1. **Perbedaan struktural MERT vs RE-EM *Tree*:** Pada data PISA 2025, misalkan pohon CART menghasilkan $P = 12$ *leaf node* pada iterasi ke-$r$. Jelaskan secara singkat bagaimana **MERT** (`hajjem-2011`) dan **RE-EM *Tree*** (`sela-2012`) memperlakukan ke-$12$ *leaf node* tersebut secara berbeda ketika memperbarui $\hat{\mathbf{b}}_i$ dan nilai prediksi *fixed effects*.
 2. **Konsekuensi bukan EM sejati dan ketidakstabilan pohon tunggal:** Mengapa `sela-2012` menegaskan bahwa RE-EM *Tree* (dan hal yang sama berlaku untuk MERT) bukan algoritma EM sejati, dan masalah praktis apa yang dapat muncul pada nilai GLL atau struktur pohon selama iterasi berlangsung?
+
+---
+
+#### Pembahasan Latihan (Subtopik 4.1)
+
+1. **Perbedaan perlakuan $P = 12$ *leaf node* pada MERT vs RE-EM *Tree*:**
+   - **Pada MERT (`hajjem-2011`, Bagian 2.2, hlm. PDF 3):** pohon CART langsung menghasilkan vektor nilai dugaan *fixed effects* $\hat{f}(\mathbf{X}_i)_{(r)}$ berupa rata-rata respon terkoreksi $\bar{y}_{g_p}^*$ di masing-masing dari ke-$12$ *leaf node*. Nilai $\hat{f}(\mathbf{X}_i)_{(r)}$ tersebut langsung dikurangkan dari $\mathbf{y}_i$ untuk memperbarui BLUP $\hat{\mathbf{b}}_{i(r)} = \hat{\mathbf{D}}_{(r-1)} \mathbf{Z}_i^\top \hat{\mathbf{V}}_{i(r-1)}^{-1} (\mathbf{y}_i - \hat{f}(\mathbf{X}_i)_{(r)})$ melalui satu langkah pembaruan EM eksplisit, tanpa mengestimasi ulang rata-rata *leaf node* melalui LMM.
+   - **Pada RE-EM *Tree* (`sela-2012`, Bagian 3.1, hlm. PDF 7):** pohon CART hanya dipakai untuk membentuk partisi $12$ variabel indikator keanggotaan *leaf node* $I(\mathbf{x}_{ij} \in g_p)$ ($p = 1, \dots, 12$) yang disusun menjadi matriks desain $\mathbf{M}_i \in \{0, 1\}^{n_i \times 12}$. Nilai rata-rata mentah pohon tidak dipakai. Sebagai gantinya, RE-EM *Tree* menjalankan LMM penuh $\mathbf{y}_i = \mathbf{M}_i \boldsymbol{\mu} + \mathbf{Z}_i \mathbf{b}_i + \boldsymbol{\epsilon}_i$ (dengan REML atau ML) untuk mengestimasi rata-rata tingkat populasi $\hat{\boldsymbol{\mu}} \in \mathbb{R}^{12 \times 1}$ dan *random effects* $\hat{\mathbf{b}}_i$ secara serentak. Pada akhir iterasi, nilai prediksi di ke-$12$ *leaf node* diganti dengan $\hat{\mu}_1, \dots, \hat{\mu}_{12}$.
+
+2. **Mengapa bukan EM sejati dan dampak praktisnya:**
+   - Pada algoritma EM klasik untuk LMM (Modul 2), pembaruan *fixed effects* $\hat{\boldsymbol{\beta}}_{(r)}$ merupakan solusi eksak yang memaksimalkan *complete-data log-likelihood*. Sebaliknya, pada MERT maupun RE-EM *Tree*, komponen $f(\mathbf{X}_i)$ dibangun menggunakan pemisahan rekursif *greedy* CART dan *cost-complexity pruning* berbasis *cross-validation*, bukan maksimisasi *likelihood* bersama (`sela-2012`, Bagian 3.1, hlm. PDF 7).
+   - Akibatnya, sifat konvergensi monoton EM klasik tidak dijamin secara matematis. Secara praktis, nilai kriteria GLL dapat berfluktuasi naik turun tipis dan struktur pohon tunggal dapat berosilasi (berubah jumlah atau titik *split*-nya) antar iterasi. Inilah sebabnya `hajjem-2014` (Bagian 3, hlm. PDF 5) menerapkan aturan pengaman pada MERT berupa minimum $50$ iterasi serta $50$ iterasi tambahan setelah kriteria GLL terpenuhi untuk memilih pohon dengan jumlah *leaf node* paling sering muncul (modus).
+
