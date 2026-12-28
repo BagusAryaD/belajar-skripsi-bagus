@@ -184,3 +184,16 @@ Bahkan pada contoh mini dengan proporsi *in-bag* hanya $50\%$ ($2$ dari $4$ poho
 
 1. **Diagnosa kasus *in-sample* pada `manifoldai/merf`:** Anda menjalankan MERF bawaan `manifoldai/merf` pada data PISA 2025 dengan `RandomForestRegressor(n_estimators=300)` tanpa membatasi `max_depth`, lalu mendapati dugaan ragam galat $\hat{\sigma}^2$ dan ragam sekolah $\hat{D}$ jauh lebih kecil daripada hasil `lme4::lmer`. Jelaskan mekanisme matematis penyebabnya (menggunakan faktor $e^{-1}$ dan $e^{-2}$) serta satu perubahan baris kode untuk memperbaikinya.
 2. **Kapan `predict(X)` vs `oob_prediction_` dipakai:** Pada implementasi MERF yang benar sesuai `hajjem-2014`, jelaskan secara tegas di bagian mana `oob_prediction_` harus digunakan dan di bagian mana `predict()` (seluruh $B$ pohon) tetap harus digunakan.
+
+---
+
+#### Pembahasan Latihan (Subtopik 4.4)
+
+1. **Diagnosa penyebab $\hat{\sigma}^2$ dan $\hat{D}$ terlalu kecil pada `manifoldai/merf` dan perbaikannya:**
+   - **Penyebab matematis:** bawaan `manifoldai/merf` memanggil prediksi *in-sample* `self.fe_model.predict(X)` pada Step 1(iii). Karena `RandomForestRegressor` menumbuhkan pohon penuh (*unpruned*) tanpa batas `max_depth`, sekitar $63{,}2\%$ ($1 - e^{-1}$) pohon *in-bag* hampir menghafal respon latihnya ($\hat{f}_{\text{in-bag}}(\mathbf{x}_{ij}) \approx y_{ij}^*$). Akibatnya, residual marginal $\mathbf{r}_i^{\text{in}} = \mathbf{y}_i - \hat{f}_{\text{in}}(\mathbf{X}_i)$ dan dugaan BLUP $\hat{\mathbf{b}}_{i(1)}^{\text{in}}$ menyusut ke sekitar $e^{-1} \approx 36{,}8\%$ dari nilai OOB-nya. Ketika masuk ke pembaruan komponen ragam Step 2, suku kuadrat $\hat{\boldsymbol{\epsilon}}_i^\top \hat{\boldsymbol{\epsilon}}_i$ dan $\hat{\mathbf{b}}_i \hat{\mathbf{b}}_i^\top$ menyusut kuadratis menjadi $e^{-2} \approx 13{,}5\%$ (hilang $\approx 86{,}5\%$), sehingga $\hat{\sigma}^2$ dan $\hat{D}$ anjlok jauh di bawah hasil `lme4::lmer`.
+   - **Perbaikan satu baris kode:** aktifkan `oob_score=True` pada `RandomForestRegressor(n_estimators=300, oob_score=True)` lalu ganti `f_hat = self.fe_model.predict(X)` di dalam loop EM (`fit()`) menjadi `f_hat = self.fe_model.oob_prediction_`.
+
+2. **Pemisahan tegas penggunaan `oob_prediction_` vs `predict()`:**
+   - **`oob_prediction_` wajib digunakan di dalam loop EM (`fit()`, Step 1(iii)):** saat mengestimasi $\hat{f}(\mathbf{X}_i)_{(r)}$ bagi amatan latih yang baru saja dipakai melatih hutan RF, agar residual $\mathbf{y}_i - \hat{f}(\mathbf{X}_i)_{(r)}$ tidak terdistorsi oleh *overfitting* *in-sample* (`hajjem-2014`, Bagian 2, hlm. PDF 3 sampai 4).
+   - **`predict(X_new)` (rata-rata seluruh $B$ pohon) wajib digunakan pada tahap inferensi *out-of-sample* (`predict()`):** saat memprediksi amatan uji baru (baik pada klaster teramati maupun klaster baru). Amatan uji tersebut tidak pernah masuk sampel *bootstrap* pohon mana pun sehingga seluruh $B$ pohon aman dan optimal untuk dirata-ratakan (ragam prediksi $1/B$ lebih kecil daripada memakai sekitar $B/3$ pohon).
+
