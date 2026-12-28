@@ -1,12 +1,12 @@
 # Modul 4.3: Prediksi Klaster Teramati vs Klaster Baru
 
-## Tiga Rezim Prediksi *Out-of-Sample*, Batas Bawah MSE, dan Implikasi Validasi Silang
+## Tiga Skenario Prediksi *Out-of-Sample*, Batas Bawah MSE, dan Implikasi Validasi Silang
 
 **Sumber utama:** `hajjem-2014` (*Mixed-effects random forest for clustered data*, Journal of Statistical Computation and Simulation 84(6), 1313–1328), Bagian 2, hlm. PDF 4 (hlm. artikel 1315), serta Bagian 3.1 sampai 3.2, Tabel 2 dan Tabel 3, hlm. PDF 5 sampai 7 dan hlm. PDF 10 sampai 11 (hlm. artikel 1316 sampai 1318 dan 1321 sampai 1322), didampingi `sela-2012` (*RE-EM trees: a data mining approach for longitudinal and clustered data*), Bagian 3.3, hlm. PDF 8 sampai 9 (hlm. artikel 176 sampai 177).
 
 ---
 
-### 1. Definisi Formal Tiga Rezim Prediksi *Out-of-Sample*
+### 1. Definisi Formal Tiga Skenario Prediksi *Out-of-Sample*
 
 Setelah algoritma *Mixed-Effects Random Forest* (MERF) konvergen pada data latih yang terdiri atas $n$ klaster ($\mathcal{I}_{\text{train}} = \{1, \dots, n\}$), kita memperoleh tiga keluaran akhir:
 1. Hutan *Random Forest* (RF) terlatih $\hat{f}(\cdot)$ berisi $B$ pohon regresi.
@@ -19,7 +19,7 @@ $$
 \hat{f}(\mathbf{x}_{ij^*}) = \frac{1}{B} \sum_{b=1}^{B} T_b(\mathbf{x}_{ij^*})
 $$
 
-Berdasarkan status keanggotaan klaster dari amatan baru tersebut, terdapat tiga rezim prediksi *out-of-sample* (`hajjem-2014`, Bagian 2, hlm. PDF 4, dan `sela-2012`, Bagian 3.3, hlm. PDF 8 sampai 9):
+Berdasarkan status keanggotaan klaster dari amatan baru tersebut, terdapat tiga skenario prediksi *out-of-sample* (`hajjem-2014`, Bagian 2, hlm. PDF 4, dan `sela-2012`, Bagian 3.3, hlm. PDF 8 sampai 9):
 
 #### 1.1. Kasus 1: Klaster Teramati (*Known Clusters*, $i \in \mathcal{I}_{\text{train}}$)
 
@@ -145,7 +145,7 @@ Diberikan amatan baru dengan prediktor $(\mathbf{x}_{\text{new}}, \mathbf{z}_{\t
 
 ---
 
-### 4. Contoh Numerik Mini: Tiga Rezim Prediksi dan Perbandingan Batas Bawah MSE
+### 4. Contoh Numerik Mini: Tiga Skenario Prediksi dan Perbandingan Batas Bawah MSE
 
 Misalkan model MERF *random intercept* ($q = 1$) telah dilatih pada data pendidikan dengan hasil $\hat{\tau}^2 = 120$, $\hat{\sigma}^2 = 40$ (sehingga $\widehat{\text{ICC}} = \frac{120}{120 + 40} = 0{,}75$), dan untuk Sekolah 1 (klaster teramati dengan $n_1 = 5$ siswa latih) diperoleh $\hat{b}_1 = +12$. Kita ingin memprediksi skor sains seorang siswa baru dengan prediktor $\mathbf{x}_{\text{new}}$ yang menghasilkan prediksi hutan RF $\hat{f}(\mathbf{x}_{\text{new}}) = 480$.
 
@@ -185,9 +185,9 @@ Misalkan model MERF *random intercept* ($q = 1$) telah dilatih pada data pendidi
 ### 5. Koneksi ke Skripsi (Desain Evaluasi Validasi Silang pada PISA 2025)
 
 1. **Dampak pilihan skema *cross-validation* (CV) terhadap perbandingan MERF vs RF:**
-   - Pada ***K-fold* CV tingkat siswa** (siswa diacak ke *fold* sehingga setiap sekolah hadir di data latih maupun data uji), evaluasi mengukur performa pada **klaster teramati (*known clusters*)**. Di rezim inilah MERF memanfaatkan $\hat{b}_i$ dan menghasilkan penurunan RMSE yang besar atas RF standar.
-   - Pada ***GroupKFold* CV tingkat sekolah** (seluruh siswa dari sekolah uji dipisahkan keluar dari data latih berdasarkan `CNTSCHID`), evaluasi mengukur performa pada **klaster baru (*new clusters*)**. Di rezim ini MERF hanya memakai $\hat{f}(\mathbf{x})$, sehingga selisih akurasinya atas RF jauh lebih kecil (meski struktur pohonnya lebih bersih saat ICC tinggi).
-2. **Keselarasan narasi Bab 3 dan Bab 4 skripsi:** melaporkan kedua skema evaluasi (atau menjelaskan secara eksplisit skema mana yang digunakan dan rezim prediksi apa yang sedang diuji) mencegah salah tafsir di hadapan penguji sidang apabila selisih RMSE MERF vs RF tampak berbeda drastis antara CV tingkat siswa dan CV tingkat sekolah.
+   - Pada ***K-fold* CV tingkat siswa** (siswa diacak ke *fold* sehingga setiap sekolah hadir di data latih maupun data uji), evaluasi mengukur performa pada **klaster teramati (*known clusters*)**. Pada skenario inilah MERF memanfaatkan $\hat{b}_i$ dan menghasilkan penurunan RMSE yang besar atas RF standar.
+   - Pada ***GroupKFold* CV tingkat sekolah** (seluruh siswa dari sekolah uji dipisahkan keluar dari data latih berdasarkan `CNTSCHID`), evaluasi mengukur performa pada **klaster baru (*new clusters*)**. Pada skenario ini MERF hanya memakai $\hat{f}(\mathbf{x})$, sehingga selisih akurasinya atas RF jauh lebih kecil (meski struktur pohonnya lebih bersih saat ICC tinggi).
+2. **Keselarasan narasi Bab 3 dan Bab 4 skripsi:** melaporkan kedua skema evaluasi (atau menjelaskan secara eksplisit skema mana yang digunakan dan skenario prediksi apa yang sedang diuji) mencegah salah tafsir di hadapan penguji sidang apabila selisih RMSE MERF vs RF tampak berbeda drastis antara CV tingkat siswa dan CV tingkat sekolah.
 
 ---
 
