@@ -28,7 +28,7 @@ Pada berkas data publik PISA, bobot siswa final `W_FSTUWT` ($w_{ij}^{\text{final
    - Pada simulasi PISA (`mang-2021`, Tabel 5A dan 7A, PDF hlm. 18 sampai 19 dan 22 sampai 23), *coverage rate* selang kepercayaan $\beta_0$ untuk *Only Student Weights* jatuh hingga $0\%$.
 2. **Kesalahan skala pada bobot level-1 (ukuran klaster semu dan distorsi $\hat{\sigma}^2$):**
    Meskipun bobot sudah dipisahkan menjadi level-2 ($w_i^{\text{sch}}$) dan level-1 kondisional ($w_{j|i}^{\text{kond}} = w_{ij}^{\text{final}} / w_i^{\text{sch}}$), memakai $w_{j|i}^{\text{kond}}$ **tanpa penskalaan** (*unscaled*) tetap menimbulkan bias pada komponen ragam ($\hat{\tau}^2$ dan $\hat{\sigma}^2$) ketika ukuran sampel per sekolah $n_i$ tidak sangat besar (`pfeffermann-1998`, Bagian 5 dan Tabel 2, PDF hlm. 7 sampai 8 dan 11, `rabe-hesketh-2006`, Bagian 4.3.1, PDF hlm. 7 sampai 9).
-   - Pada simulasi `pfeffermann-1998` (Tabel 2, PDF hlm. 11) dengan nilai benar ragam antar-klaster $\omega^2 = 0,20$ dan ukuran klaster kecil ($n_i = 9$ atau $n_i = 0,1 N_i$), penduga *unscaled* membengkak terlalu tinggi menjadi $0,220$ sampai $0,261$.
+   - Pada simulasi `pfeffermann-1998` (Tabel 2, PDF hlm. 11) dengan parameter ragam antar-klaster sebenarnya $\omega^2 = 0,20$ dan ukuran klaster kecil ($n_i = 9$ atau $n_i = 0,1 N_i$), penduga *unscaled* membengkak terlalu tinggi menjadi $0,220$ sampai $0,261$.
    - Pada paket berbasis *weighted residual* seperti `lme4::lmer`, bobot amatan masuk sebagai $\sigma^2 / w_{ij}$ sehingga skala `W_FSTUWT` mentah (`6,9` sampai `2.359`) membuat $\hat{\sigma}^2$ melonjak semu dan ICC jatuh mendekati nol (`../Analisis/scie/DECISIONS.md`, Bagian 6).
 
 ---
@@ -59,7 +59,7 @@ $$
 \end{aligned}
 $$
 
-Perhatikan suku pengurang $-\hat{\sigma}^2 / n^{(1)}$ pada $\hat{\tau}^2$: rata-rata sekolah $\bar{y}_{i\cdot} = \beta_0 + b_i + \bar{\epsilon}_{i\cdot}$ masih mengandung derau rata-rata galat siswa $\bar{\epsilon}_{i\cdot}$ yang beragam $\operatorname{Var}(\bar{\epsilon}_{i\cdot}) = \sigma^2 / n^{(1)}$. Suku $-\hat{\sigma}^2 / n^{(1)}$ tepat membuang derau dalam-sekolah tersebut sehingga $\hat{\tau}^2$ konsisten bagi $\tau^2$.
+Perhatikan suku pengurang $-\hat{\sigma}^2 / n^{(1)}$ pada $\hat{\tau}^2$: rata-rata sekolah $\bar{y}_{i\cdot} = \beta_0 + b_i + \bar{\epsilon}_{i\cdot}$ masih mengandung komponen rata-rata galat siswa $\bar{\epsilon}_{i\cdot}$ yang memiliki ragam $\operatorname{Var}(\bar{\epsilon}_{i\cdot}) = \sigma^2 / n^{(1)}$. Suku $-\hat{\sigma}^2 / n^{(1)}$ tepat mengurangkan kontribusi ragam galat level siswa tersebut sehingga $\hat{\tau}^2$ konsisten bagi $\tau^2$.
 
 #### 2.2. Apa yang Terjadi Saat Bobot Level-1 Mentah $w_{j|i}$ Dimasukkan?
 
@@ -91,9 +91,9 @@ dengan konstanta distorsi bobot $H$ didefinisikan sebagai:
 $$H = \frac{1}{m} \sum_{i=1}^{m} H_i, \qquad H_i = \frac{\sum_{j=1}^{n^{(1)}} w_{j|i}^2}{w_{\cdot|i}}$$
 
 **Akar masalah bias $\hat{\tau}^2$ kini tampak gamblang:**
-- Kebocoran derau dalam-sekolah yang masuk ke suku pertama $\hat{\tau}^2$ adalah sebesar **$H \cdot \dfrac{\sigma^2}{w_{\cdot|i}}$**.
+- Kontribusi ragam galat level siswa yang masuk ke suku pertama $\hat{\tau}^2$ adalah sebesar **$H \cdot \dfrac{\sigma^2}{w_{\cdot|i}}$**.
 - Namun, rumus ML berbobot hanya mengurangkan **$\dfrac{\hat{\sigma}^2}{w_{\cdot|i}}$** (menganggap klaster seolah-olah berukuran raksasa $w_{\cdot|i}$ siswa sungguhan!).
-- Pada bobot kondisional mentah PISA (misalnya $w_{j|i} \approx 50$), nilai $H_i \approx 50 \gg 1$ dan $w_{\cdot|i} \approx 225 \gg n_i = 4$. Pengurangan $\hat{\sigma}^2 / 225$ jauh terlalu kecil dibanding kebocoran nyata $50 \, \sigma^2 / 225 \approx 0,22 \, \sigma^2$. Sisa derau siswa yang gagal dibuang itu akhirnya **diserap secara keliru ke dalam $\hat{\tau}^2$**, membuat $\hat{\tau}^2$ terlalu tinggi (*overestimated*), sementara $\hat{\sigma}^2$ menjadi terlalu rendah karena penyebut $(w_{\cdot|i} - 1)$ terlalu besar (`rabe-hesketh-2006`, Bagian 4.3.1, PDF hlm. 8 sampai 9).
+- Pada bobot kondisional mentah PISA (misalnya $w_{j|i} \approx 50$), nilai $H_i \approx 50 \gg 1$ dan $w_{\cdot|i} \approx 225 \gg n_i = 4$. Pengurangan $\hat{\sigma}^2 / 225$ jauh terlalu kecil dibanding kontribusi sebenarnya $50 \, \sigma^2 / 225 \approx 0,22 \, \sigma^2$. Sisa ragam galat siswa yang tidak terkurangkan itu akhirnya **terhitung secara keliru sebagai bagian dari $\hat{\tau}^2$**, membuat $\hat{\tau}^2$ terlalu tinggi (*overestimated*), sementara $\hat{\sigma}^2$ menjadi terlalu rendah karena penyebut $(w_{\cdot|i} - 1)$ terlalu besar (`rabe-hesketh-2006`, Bagian 4.3.1, PDF hlm. 8 sampai 9).
 
 #### 2.3. Mengapa Penskalaan Level-2 Tidak Berpengaruh, Sedangkan Level-1 Berpengaruh?
 
@@ -112,7 +112,7 @@ $$w_{j|i}^* = \lambda_i \, w_{j|i}^{\text{kond}}$$
 
 #### 3.1. *Scaled Weights: ECluster* (*Effective Cluster Size*)
 
-Menurut `pfeffermann-1998` (Bagian 5, PDF hlm. 8) dan `rabe-hesketh-2006` (Bagian 4.3.2a, PDF hlm. 9), kita ingin konstanta distorsi $H_i^*$ setelah penskalaan bernilai **tepat $1$** agar kebocoran derau $H_i^* \sigma^2 / w_{\cdot|i}^*$ persis sama dengan suku pengurang $\sigma^2 / w_{\cdot|i}^*$. Syarat $H_i^* = 1$ diselesaikan secara langsung:
+Menurut `pfeffermann-1998` (Bagian 5, PDF hlm. 8) dan `rabe-hesketh-2006` (Bagian 4.3.2a, PDF hlm. 9), kita ingin konstanta distorsi $H_i^*$ setelah penskalaan bernilai **tepat $1$** agar kontribusi ragam galat siswa $H_i^* \sigma^2 / w_{\cdot|i}^*$ persis sama dengan suku pengurang $\sigma^2 / w_{\cdot|i}^*$. Syarat $H_i^* = 1$ diselesaikan secara langsung:
 
 $$
 \begin{aligned}
@@ -172,7 +172,7 @@ $$\operatorname{tr}\!\left(\mathbf{W}_i^{*,\text{Cluster}}\right) = n_i, \qquad 
 
 **Kapan memilih *Cluster* vs *ECluster*?**
 - Jika sampling level-1 **non-informatif** (hanya level-2 yang informatif, seperti umumnya pada PISA saat siswa dalam sekolah dipilih acak), *ECluster* secara teoretis menolkan suku bias $O(N_i^{-1})$ (`pfeffermann-1998`, Bagian 5, PDF hlm. 8), dan dalam simulasi `pfeffermann-1998` (Tabel 2, PDF hlm. 11) *Cluster* serta *ECluster* memberikan hasil yang nyaris identik.
-- Jika sampling level-1 **informatif** dengan ukuran klaster kecil ($n_i = 9$), `pfeffermann-1998` (PDF hlm. 11) dan `rabe-hesketh-2006` (Bagian 4.3.2b, PDF hlm. 10) menemukan bahwa *ECluster* cenderung mengoreksi berlebihan (*overcorrect*, $\hat{\omega}^2 = 0,137$ vs nilai benar $0,200$), sehingga ***Cluster* lebih stabil** ($\hat{\omega}^2 = 0,169$) dan menjadi baku (*default*) pada `EdSurvey` untuk PISA (`nguyen-kelley-2018`, PDF hlm. 2).
+- Jika sampling level-1 **informatif** dengan ukuran klaster kecil ($n_i = 9$), `pfeffermann-1998` (PDF hlm. 11) dan `rabe-hesketh-2006` (Bagian 4.3.2b, PDF hlm. 10) menemukan bahwa *ECluster* cenderung mengoreksi berlebihan (*overcorrect*, $\hat{\omega}^2 = 0,137$ dibanding nilai sebenarnya $0,200$), sehingga ***Cluster* lebih stabil** ($\hat{\omega}^2 = 0,169$) dan menjadi baku (*default*) pada `EdSurvey` untuk PISA (`nguyen-kelley-2018`, PDF hlm. 2).
 
 ---
 
@@ -217,9 +217,9 @@ $$
 
 #### Langkah 3: Perbandingan Konstanta Distorsi $H_i$ (Sekolah 1 dan Sekolah 4)
 
-Dengan langkah identik untuk Sekolah 4 ($w_{\cdot|4} = 52,50$, $S_{2,4} = 693,75$, $\lambda_4^{\text{act}} = 0,076190$, $\lambda_4^{\text{eff}} = 0,075676$, $n_4^* = 3,9730$), kita bandingkan kebocoran derau $H_i / w_{\cdot|i}$ versus suku pengurang $1 / w_{\cdot|i}$:
+Dengan langkah identik untuk Sekolah 4 ($w_{\cdot|4} = 52,50$, $S_{2,4} = 693,75$, $\lambda_4^{\text{act}} = 0,076190$, $\lambda_4^{\text{eff}} = 0,075676$, $n_4^* = 3,9730$), kita bandingkan kontribusi ragam galat siswa $H_i / w_{\cdot|i}$ terhadap suku pengurang ML $1 / w_{\cdot|i}$:
 
-| Metode Bobot Level-1 | Sekolah | Ukuran Klaster Semu ($w_{\cdot\lvert i}$) | Konstanta $H_i$ | Kebocoran Nyata ($H_i / w_{\cdot\lvert i}$) | Pengurang ML ($1 / w_{\cdot\lvert i}$) | Selisih Bocor ke $\hat{\tau}^2$ |
+| Metode Bobot Level-1 | Sekolah | Ukuran Klaster Semu ($w_{\cdot\lvert i}$) | Konstanta $H_i$ | Kontribusi Galat Siswa ($H_i / w_{\cdot\lvert i}$) | Pengurang ML ($1 / w_{\cdot\lvert i}$) | Sisa Bias pada $\hat{\tau}^2$ |
 |---|---|---:|---:|---:|---:|---:|
 | *Unscaled* ($w_{j\lvert i}^{\text{kond}}$) | Sekolah 1 | $225,0000$ | $56,9444$ | $0,2531\,\sigma^2$ | $0,0044\,\hat{\sigma}^2$ | **$+0,2486\,\sigma^2$ (besar)** |
 | *Scaled: Cluster* | Sekolah 1 | $4,0000$ | $1,0123$ | $0,2531\,\sigma^2$ | $0,2500\,\hat{\sigma}^2$ | $+0,0031\,\sigma^2$ (sangat kecil) |
@@ -228,7 +228,7 @@ Dengan langkah identik untuk Sekolah 4 ($w_{\cdot|4} = 52,50$, $S_{2,4} = 693,75
 | *Scaled: Cluster* | Sekolah 4 | $4,0000$ | $1,0068$ | $0,2517\,\sigma^2$ | $0,2500\,\hat{\sigma}^2$ | $+0,0017\,\sigma^2$ (sangat kecil) |
 | *Scaled: ECluster* | Sekolah 4 | $3,9730$ | **$1,0000$** | $0,2517\,\sigma^2$ | $0,2517\,\hat{\sigma}^2$ | **$0,0000$ (nol eksak)** |
 
-Tabel ini memperlihatkan inti teorinya dalam satu pandangan: pada *Unscaled*, hampir seluruh derau $0,25\,\sigma^2$ bocor ke $\hat{\tau}^2$ karena $H_i \gg 1$, sedangkan penskalaan *Cluster* menekan sisa kebocoran hingga nyaris nol dan *ECluster* menolkannya secara eksak ($H_i = 1,0000$).
+Tabel ini memperlihatkan inti teorinya dalam satu pandangan: pada *Unscaled*, hampir seluruh kontribusi ragam galat siswa ($0,25\,\sigma^2$) gagal dikurangkan sehingga masuk menjadi bias positif pada $\hat{\tau}^2$ karena $H_i \gg 1$. Penskalaan *Cluster* menekan sisa bias ini hingga nyaris nol, sedangkan *ECluster* menghilangkannya secara eksak ($H_i = 1,0000$).
 
 ---
 
