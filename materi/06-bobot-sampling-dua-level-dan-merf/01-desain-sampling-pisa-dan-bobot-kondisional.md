@@ -38,7 +38,7 @@ Menurut `mang-2021` (Bagian *Methods: PISA sampling design and weights*, PDF hlm
    - $M \in \mathbb{N}$: banyaknya seluruh sekolah populasi dalam stratum tersebut (skalar).
    - $S_i > 0$: ukuran sekolah ke-$i$, yaitu jumlah siswa usia 15 tahun pada kerangka sampel (skalar).
    - $S = \sum_{h=1}^{M} S_h$: total seluruh siswa usia 15 tahun dalam stratum populasi (skalar).
-3. **Tahap 2 (pemilihan siswa di dalam sekolah terpilih):** di dalam tiap sekolah ke-$i$ yang terpilih, sebanyak $n_i$ siswa dipilih secara acak dengan peluang yang sama (*equal probability sampling*). Umumnya PISA menetapkan target ukuran klaster (*target cluster size*) konstan $n_i = n^{(1)}$ (misalnya sekitar 25 siswa pada PISA Jerman atau 35 sampai 42 siswa pada siklus PISA lain, kecuali jika sekolah memiliki kurang dari target sehingga seluruh siswanya diambil). Peluang inklusi **bersyarat** (*conditional inclusion probability*) siswa ke-$j$ apabila sekolah ke-$i$ sudah terpilih adalah (`rabe-hesketh-2006`, Bagian 3.1, PDF hlm. 5):
+3. **Tahap 2 (pemilihan siswa di dalam sekolah terpilih):** di dalam tiap sekolah ke-$i$ yang terpilih, sebanyak $n_i$ siswa dipilih secara acak dengan peluang yang sama (*equal probability sampling*). Pada PISA 2025 (*PISA 2025 Technical Report Draft*, Bab 7, PDF hlm. 3 dan 5), ditetapkan target ukuran klaster (*target cluster size*, TCS) baku sebesar $n^{(1)} = 42$ siswa untuk *computer-based assessment* (CBA) dan $35$ siswa untuk *paper-based assessment* (PBA), dengan batas minimum $25$ siswa per sekolah khusus untuk menjamin akurasi estimasi komponen ragam dalam dan antar-sekolah (kecuali jika sekolah memiliki kurang dari target sehingga seluruh siswanya diambil). Peluang inklusi **bersyarat** (*conditional inclusion probability*) siswa ke-$j$ apabila sekolah ke-$i$ sudah terpilih adalah (`rabe-hesketh-2006`, Bagian 3.1, PDF hlm. 5):
    $$\pi_{j|i}^{(1)} = \frac{n_i}{S_i}, \qquad j = 1, \dots, n_i$$
    Daftar simbol dan dimensi:
    - $\pi_{j|i}^{(1)} \in (0, 1]$: peluang inklusi bersyarat tahap 2 (level 1) siswa ke-$j$ di dalam sekolah ke-$i$ (skalar).
@@ -93,7 +93,7 @@ Hasil ini menunjukkan sifat yang sangat penting:
 
 #### 3.3. Faktor Penyesuaian *Non-Response* dan Pemulihan Bobot Kondisional PISA
 
-Pada data lapangan PISA, tidak semua sekolah dan siswa terpilih berpartisipasi. Oleh karena itu, `mang-2021` (Bagian *Methods: PISA sampling design and weights*, PDF hlm. 4 sampai 5) menuliskan struktur bobot siswa final PISA sebagai hasil kali empat komponen utama (di luar faktor koreksi perubahan ukuran sekolah dan pemilihan kelas di negara tertentu):
+Pada data lapangan PISA, tidak semua sekolah dan siswa terpilih berpartisipasi. Oleh karena itu, `mang-2021` (Bagian *Methods: PISA sampling design and weights*, PDF hlm. 4 sampai 5) menuliskan struktur bobot siswa final PISA sebagai hasil kali empat komponen utama (di samping faktor pemangkasan/*trimming* $t_{1i}, t_{2ij}$ yang bernilai $1$ bagi mayoritas unit pada *PISA 2022 Technical Report*, Bab 10 Formula 10.1, PDF hlm. 191):
 
 $$w_{ij}^{\text{final}} = w_i^{\text{base}} \cdot f_{1i} \cdot w_{j|i}^{\text{base}} \cdot f_{2ij}$$
 
