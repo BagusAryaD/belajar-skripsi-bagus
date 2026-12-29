@@ -16,7 +16,7 @@
 | 3 | CART, *Random Forest*, OOB, `sample_weight` | tuntas (Subtopik 3.1–3.4 + rangkuman `99-rangkuman-modul-3`) | `breiman-2001` (+ `hastie-2009`) | Keputusan sumber hulu: langsung lanjut memakai `hastie-2009` (CART regresi) + `breiman-2001` (RF) tanpa menambah Breiman et al. (1984) |
 | 4 | MERT, RE-EM *Tree*, dan MERF | tuntas (Subtopik 4.1–4.4 + rangkuman `99-rangkuman-modul-4`) | `hajjem-2014` (`hajjem-2011`, `sela-2012`) | Selesai utuh dari 100% sumber primer di `ref/`, termasuk audit `hajjem-2014` OOB vs `manifoldai/merf` |
 | 5 | *Plausible Values* dan *Rubin's Rules* | belum dimulai | sementara `huang-2024-pv` | Konfirmasi sumber hulu (Rubin 1987 / von Davier et al. 2009) sebelum mulai |
-| 6 | Bobot Sampling Dua Level & MERF | sedang berjalan (Subtopik 6.1 disusun, menunggu jawaban latihan) | `pfeffermann-1998`, `rabe-hesketh-2006` (+ `mang-2021`, `nguyen-kelley-2018`) | Modul 6 didahulukan sebelum Modul 5; sumber hulu 100% lengkap di `ref/` |
+| 6 | Bobot Sampling Dua Level & MERF | sedang berjalan (Subtopik 6.1 tuntas beserta pembahasan & catatan diskusi) | `pfeffermann-1998`, `rabe-hesketh-2006` (+ `mang-2021`, `nguyen-kelley-2018`) | Modul 6 didahulukan sebelum Modul 5; sumber hulu 100% lengkap di `ref/` |
 
 ## Hasil asesmen baseline (awal sesi)
 
@@ -29,5 +29,5 @@
 
 ## Langkah berikutnya
 
-1. Diskusi dan cek pemahaman **Subtopik 6.1** (desain sampling PISA, paradoks *self-weighting*, bobot sekolah/siswa/kondisional), lalu lanjut ke **Subtopik 6.2** (mengapa `W_FSTUWT` mentah salah pada model dua level serta penskalaan *Cluster* vs *ECluster*).
+1. Mulai **Subtopik 6.2**: mengapa `W_FSTUWT` mentah salah pada model multilevel dua level, ukuran klaster semu (*apparent cluster size*), serta penskalaan bobot *Scaled Weights: Cluster* (Metode 1) vs *ECluster* (Metode 2) dari `pfeffermann-1998`, `rabe-hesketh-2006`, dan `mang-2021`.
 2. Setelah Modul 6 tuntas, lanjut ke **Modul 5** (*Plausible Values* dan *Rubin's Rules*) diawali konfirmasi sumber hulu (Rubin 1987, Mislevy 1991, von Davier dkk. 2009).

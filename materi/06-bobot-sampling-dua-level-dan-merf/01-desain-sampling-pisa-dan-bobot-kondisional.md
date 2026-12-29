@@ -243,3 +243,30 @@ $$
 2. **Hitung Mini:** Pada sebuah sekolah terpilih di PISA 2025, tercatat `W_NRASCHBWT` $= 4,00$. Untuk seorang siswa di sekolah tersebut, tercatat `W_FSTUWT` $= 120,00$ dan faktor *non-response* siswa $f_{2ij} = 1,20$.
    - (a) Berapakah bobot kondisional siswa $w_{j|i}^{\text{kond}}$ yang dihitung secara internal oleh `WeMix` (`cWeights = FALSE`)?
    - (b) Berapakah bobot dasar bersyarat $w_{j|i}^{\text{base}}$ siswa tersebut sebelum penyesuaian *non-response* siswa, dan jika $n_i = 20$ siswa dipilih dari sekolah itu, berapakah dugaan ukuran sekolah $S_i$?
+
+---
+
+#### Pembahasan Latihan (Subtopik 6.1)
+
+1. **Pendapat tersebut salah.** Meskipun bobot total siswa $w_{ij}^{\text{final}} = 40$ seragam untuk seluruh siswa (desain *self-weighting*), pada *multilevel models* dua level peluang inklusi total $\pi_{ij}$ tidak memuat informasi yang cukup untuk mengoreksi bias estimasi komponen ragam (`pfeffermann-1998`, Bagian 1, PDF hlm. 2). Sifat *self-weighting* hilang pada pemodelan dua level (`rabe-hesketh-2006`, Bagian 3.1 dan 4.2, PDF hlm. 5 dan 7) karena bobot tahap 1 (sekolah, $w_i^{(2)}$) dan bobot bersyarat tahap 2 (siswa dalam sekolah, $w_{j|i}^{(1)}$) tetap sangat timpang antara sekolah besar dan sekolah kecil. Keduanya harus dimasukkan secara terpisah ke level masing-masing.
+2. **Perhitungan mini:**
+   - **(a) Bobot kondisional siswa ($w_{j|i}^{\text{kond}}$):**
+     - Rumus simbolik: $w_{j|i}^{\text{kond}} = \dfrac{w_{ij}^{\text{final}}}{w_i^{\text{sch}}}$.
+     - Pemetaan simbol: $w_{ij}^{\text{final}} = \text{W\_FSTUWT} = 120,00$ dan $w_i^{\text{sch}} = \text{W\_NRASCHBWT} = 4,00$.
+     - Substitusi:
+       $$w_{j|i}^{\text{kond}} = \frac{120,00}{4,00} = 30,00$$
+   - **(b) Bobot dasar bersyarat ($w_{j|i}^{\text{base}}$) dan dugaan ukuran sekolah ($S_i$):**
+     - Dari definisi $w_{j|i}^{\text{kond}} = w_{j|i}^{\text{base}} \cdot f_{2ij}$ dengan $w_{j|i}^{\text{kond}} = 30,00$ dan $f_{2ij} = 1,20$:
+       $$w_{j|i}^{\text{base}} = \frac{w_{j|i}^{\text{kond}}}{f_{2ij}} = \frac{30,00}{1,20} = 25,00$$
+     - Dari peluang inklusi bersyarat tahap 2 $\pi_{j|i}^{(1)} = \dfrac{n_i}{S_i}$, diperoleh $w_{j|i}^{\text{base}} = \dfrac{1}{\pi_{j|i}^{(1)}} = \dfrac{S_i}{n_i}$, sehingga rumus ukuran sekolah adalah $S_i = n_i \cdot w_{j|i}^{\text{base}}$. Dengan $n_i = 20$ dan $w_{j|i}^{\text{base}} = 25,00$:
+       $$S_i = 20 \times 25,00 = 500 \text{ siswa}$$
+     - Perhatikan bahwa $w_i^{\text{sch}} = 4,00$ adalah bobot level sekolah (sekolah tersebut mewakili $4$ sekolah serupa di populasi), bukan pengali untuk mencari jumlah siswa di dalam sekolah.
+
+<div style="page-break-before: always;"></div>
+
+#### Catatan Tambahan Hasil Diskusi (Subtopik 6.1)
+
+1. **Mengapa `W_FSTUWT` pada data PISA asli tidak seragam:** Sifat *self-weighting* pada Bagian 3.2 merupakan kasus ideal PPS di dalam satu stratum tanpa *non-response*. Pada data PISA aktual (termasuk PISA 2025 Indonesia dengan rentang `W_FSTUWT` dari `6,9` sampai `2.359`), `W_FSTUWT` bervariasi lebar karena empat hal (`mang-2021`, PDF hlm. 4 sampai 5): (a) alokasi sampel tidak proporsional antar-stratum eksplisit, (b) sekolah kecil dengan $S_i < n^{(1)}$ yang seluruh siswanya diambil sehingga $\pi_{j|i}^{(1)} = 1$, (c) penyesuaian *non-response* sekolah ($f_{1i}$) dan siswa ($f_{2ij}$), serta (d) faktor koreksi perubahan ukuran sekolah antara kerangka sampel dan hari pengumpulan data.
+2. **Mekanisme faktor penyesuaian *non-response* (*weighting class adjustment*):** Pada PISA, sel penyesuaian dibentuk berdasarkan stratum, sekolah, tingkat kelas, dan jenis kelamin (`mang-2021`, PDF hlm. 5). Jika dalam satu sel terpilih $n_{c,\text{terpilih}}$ siswa tetapi hanya $n_{c,\text{respon}}$ yang hadir, maka pengali $f_{2ij} = n_{c,\text{terpilih}} / n_{c,\text{respon}} \ge 1$ memindahkan beban representasi siswa yang absen ke responden satu selnya agar total representasi populasi tetap utuh. Prinsip yang sama berlaku pada $f_{1i} \ge 1$ di level sekolah.
+3. **Konvensi argumen `cWeights` pada `WeMix::mix()`:** Argumen `cWeights` (*conditional weights*) menyatakan apakah input bobot level-1 yang diberikan pengguna **sudah** berbentuk bobot kondisional atau belum (`../Analisis/scie/DECISIONS.md`, Bagian 4). Dengan `cWeights = FALSE`, pengguna memasukkan bobot penuh `W_FSTUWT` dan `W_NRASCHBWT`, lalu `WeMix` otomatis menghitung $w_{j|i}^{\text{kond}} = \text{W\_FSTUWT} / \text{W\_NRASCHBWT}$. Sebaliknya, `cWeights = TRUE` dipakai apabila pengguna sudah menghitung (atau menskalakan) sendiri bobot kondisional level-1 di luar fungsi.
+
