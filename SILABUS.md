@@ -91,11 +91,17 @@ skripsi. Artikel terapan hanya disinggung singkat sebagai konteks.
 
 ## Modul 5 — *Plausible Values* dan *Rubin's Rules*
 
-- **Sumber sementara di `ref/`:** `huang-2024-pv` dan `nguyen-kelley-2018`.
-- **Catatan sumber hulu (wajib konfirmasi sebelum masuk Modul 5):** sumber
-  primer hulu belum ada di `ref/`, yaitu Rubin (1987) (*Multiple Imputation for
-  Nonresponse in Surveys*), Mislevy (1991), dan von Davier, Gonzalez, & Mislevy
-  (2009).
+- **Sumber primer utama:** `rubin-1987` (*Multiple Imputation for Nonresponse in
+  Surveys*, Bab 3; file sementara di root: `Donald B. Rubin_1987.pdf`),
+  `von-davier-2009` (*What are plausible values and why are they useful?*,
+  IERI Monograph Series Vol. 2; file sementara di root:
+  `IERI_Monograph_Volume_02_Chapter_01.pdf`), dan `oecd-2024-pisa2022-tr`
+  (Bab 11, PDF hlm. 220–228), didampingi `huang-2024-pv`,
+  `oecd-2026-pisa2025-tr-draft` (Bab 14 & 25), dan `nguyen-kelley-2018`.
+- **Catatan sumber hulu:** Rubin (1987) dan von Davier, Gonzalez, & Mislevy
+  (2009) sudah disediakan pengguna di root proyek (menunggu dipindahkan ke
+  `Referensi/`). Opsional lanjutan (belum ada di `ref/`): Mislevy (1991),
+  Barnard & Rubin (1999), dan Li dkk. (1991) / Schafer (1997).
 - **Subtopik:**
   1. Sifat laten skor kemampuan PISA (model *item response* dikondisikan pada
      latar belakang) dan 10 tarikan distribusi posterior (*plausible values*).
